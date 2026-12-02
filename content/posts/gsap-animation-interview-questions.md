@@ -1,7 +1,7 @@
 ---
 title: "25 GSAP interview questions and answers with examples (2026)"
 description: "GSAP interview questions on tweens, timelines, easing, stagger, ScrollTrigger, pinning, scrub, useGSAP in React, cleanup, matchMedia and performance, each with a code example."
-date: "2026-10-30"
+date: "2026-11-01"
 category: "GSAP"
 readTime: "16 min read"
 links:

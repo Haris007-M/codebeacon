@@ -11,13 +11,13 @@ export const metadata: Metadata = pageMeta({ title: "Careers", description: "Joi
 const values = [
   { icon: Globe2, title: "Work your way", text: "Remote, on-site and hybrid roles, with flexible hours." },
   { icon: GraduationCap, title: "Keep learning", text: "A yearly learning budget and time to grow your skills." },
-  { icon: HeartHandshake, title: "Real impact", text: "Your work helps thousands of developers get hired." },
+  { icon: HeartHandshake, title: "Real impact", text: "Your work helps developers prepare for interviews with free, practical guides." },
 ];
 
 export default function Careers() {
   return (
     <>
-      <PageHeader art="about" title="Careers at CodeBeacon" intro="Help developers learn, prepare and get hired. Browse our open roles and apply in a few minutes." />
+      <PageHeader art="about" title="Careers at CodeBeacon" intro="Help developers learn and prepare for frontend interviews. Browse our open roles and apply in a few minutes." />
 
       <section className="mx-auto max-w-6xl px-5 pt-12">
         <div className="grid gap-4 sm:grid-cols-3">

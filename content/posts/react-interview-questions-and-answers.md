@@ -1,7 +1,7 @@
 ---
 title: "25 React interview questions and answers with examples (2026)"
 description: "The React interview questions asked most in 2026: rendering, state, hooks, keys, context, Suspense, Server Components and performance, each with a short answer and a code example."
-date: "2026-10-30"
+date: "2026-10-22"
 category: "React"
 readTime: "18 min read"
 links:

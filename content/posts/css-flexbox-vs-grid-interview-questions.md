@@ -1,7 +1,7 @@
 ---
 title: "CSS Flexbox vs Grid: interview questions and answers (2026)"
 description: "When to use Flexbox and when to use CSS Grid, how the axes work, why flex items overflow, auto-fit vs auto-fill, grid areas and subgrid, with short answers and code."
-date: "2026-10-31"
+date: "2026-11-07"
 category: "Frontend"
 readTime: "9 min read"
 links:

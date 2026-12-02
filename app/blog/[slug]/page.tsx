@@ -8,10 +8,12 @@ import { artKey } from "@/components/Art";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import AdSlot from "@/components/AdSlot";
+import AuthorAvatar from "@/components/AuthorAvatar";
+import AuthorBox from "@/components/AuthorBox";
 import { AdsterraResponsive } from "@/components/Adsterra";
 import { AD_SLOTS } from "@/lib/ads";
 import { getAllPosts, getPost, slugify } from "@/lib/posts";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL, SITE_NAME, AUTHOR } from "@/lib/site";
 
 // AdSense placement inside the article (0-based chunk index). The first ad comes after the intro,
 // the second only appears in longer articles so content always clearly outweighs ads.
@@ -29,7 +31,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title, description,
     alternates: { canonical: `/blog/${params.slug}` },
     keywords: [category, `${category} interview questions`, `${category} interview questions and answers`, "frontend interview", title],
-    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    authors: [{ name: AUTHOR.name, url: `${SITE_URL}/about#author` }],
     openGraph: { type: "article", title, description, publishedTime: date, modifiedTime: date, section: category, tags: [category, "interview questions"], url: `/blog/${params.slug}` },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -48,7 +50,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
+          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Person", name: AUTHOR.name, url: `${SITE_URL}/about#author` }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
             { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
@@ -65,7 +67,10 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             <Link href="/" className="hover:text-beam">Home</Link> / <Link href="/blog" className="hover:text-beam">Blog</Link> / <Link href={`/blog?topic=${slugify(meta.category)}`} className="hover:text-beam">{meta.category}</Link>
           </nav>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{meta.title}</h1>
-          <p className="mt-4 text-sea/75"><time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time> · {meta.readTime}</p>
+          <div className="mt-5 flex items-center gap-3 text-sea/80">
+            <AuthorAvatar size={40} className="ring-2 ring-white/20" />
+            <p className="text-sm">By <Link href="/about#author" rel="author" className="font-semibold text-sea hover:text-beam">{AUTHOR.name}</Link> · <time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time> · {meta.readTime}</p>
+          </div>
         </div>
       </header>
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -96,6 +101,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             </ul>
           </section>
         )}
+        <AuthorBox className="mt-10" />
         <AdSlot slot={AD_SLOTS.postBottom} />
         {/* Footer banner from the second network (renders only when NEXT_PUBLIC_AD_MODE=live). */}
         <AdsterraResponsive />

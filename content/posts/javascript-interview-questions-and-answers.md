@@ -1,7 +1,7 @@
 ---
 title: "30 JavaScript interview questions and answers with examples (2026)"
 description: "Core JavaScript interview questions: var vs let, hoisting, closures, this, promises, async/await, the event loop, prototypes, equality, debounce and more, each with a code example."
-date: "2026-10-30"
+date: "2026-10-24"
 category: "JavaScript"
 readTime: "20 min read"
 links:

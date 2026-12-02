@@ -1,7 +1,7 @@
 ---
 title: "20 HTML interview questions and answers with examples (2026)"
 description: "HTML interview questions on semantic elements, doctype, forms, data attributes, script loading, meta tags and SEO basics, with short answers and code you can reuse."
-date: "2026-10-31"
+date: "2026-11-17"
 category: "Frontend"
 readTime: "9 min read"
 links:

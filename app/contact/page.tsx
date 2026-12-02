@@ -3,7 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import { Mail, MessageSquareText } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
-import { EMAIL } from "@/lib/site";
+import AuthorAvatar from "@/components/AuthorAvatar";
+import { EMAIL, AUTHOR } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({ title: "Contact", description: "Get in touch with CodeBeacon for corrections, topic requests or partnerships.", path: "/contact", image: "/images/banners/contact.webp" });
 
@@ -13,6 +14,10 @@ export default function Contact() {
       <PageHeader art="contact" title="Contact" intro="Found a mistake or want a topic covered? Send us a message." />
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 lg:grid-cols-5">
         <div className="space-y-5 lg:col-span-2">
+          <div className="flex items-center gap-4 rounded-2xl border border-mist bg-white p-6">
+            <AuthorAvatar size={56} />
+            <p className="text-ink/75">Your message goes straight to <strong className="text-ink">{AUTHOR.name}</strong>, who writes and maintains CodeBeacon.</p>
+          </div>
           <div className="rounded-2xl border border-mist bg-white p-6">
             <Mail className="text-teal" size={26} />
             <h2 className="mt-3 text-lg font-bold">Email</h2>

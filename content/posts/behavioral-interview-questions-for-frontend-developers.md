@@ -1,7 +1,7 @@
 ---
 title: "Behavioral interview questions for frontend developers, with sample answers"
 description: "How to answer behavioral interview questions using the STAR method, with sample answers for conflict, deadlines, mistakes, code review and teamwork, written for frontend developers."
-date: "2026-10-31"
+date: "2026-11-03"
 category: "Frontend"
 readTime: "8 min read"
 links:

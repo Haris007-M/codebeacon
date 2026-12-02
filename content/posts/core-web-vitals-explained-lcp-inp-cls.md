@@ -1,7 +1,7 @@
 ---
 title: "Core Web Vitals explained: LCP, INP and CLS interview questions"
 description: "What the three Core Web Vitals measure, the thresholds for a good score, how to fix each one in React and Next.js, and how to measure them with lab and field data."
-date: "2026-10-31"
+date: "2026-11-05"
 category: "Frontend"
 readTime: "8 min read"
 links:
