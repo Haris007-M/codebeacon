@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import PostCard from "@/components/PostCard";
 import Banner from "@/components/Banner";
-import { AdsterraResponsive } from "@/components/Adsterra";
+import { AdsterraResponsive, AdsterraRect, AdsterraSidebar } from "@/components/Adsterra";
 import { getAllPosts, slugify } from "@/lib/posts";
 
 const topics = [
@@ -47,13 +47,16 @@ export default function Home() {
 
       <div className="mx-auto max-w-6xl px-5"><Banner title="New to frontend interviews?" text="Start with the roadmap: what to study, in what order, and how to practice." href="/blog/frontend-developer-interview-roadmap" cta="Read the roadmap" /></div>
 
-      <section className="mx-auto max-w-6xl px-5">
+      <section className="mx-auto max-w-6xl px-5 xl:grid xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10">
+        <div className="min-w-0">
         <div className="flex items-end justify-between">
           <h2 className="text-3xl font-bold">Latest articles</h2>
           <Link href="/blog" className="font-medium text-teal hover:underline">All articles</Link>
         </div>
-        <Reveal className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</Reveal>
+        <Reveal className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</Reveal>
         <AdsterraResponsive />
+        </div>
+        <AdsterraSidebar />
       </section>
 
       <section className="mx-auto mt-20 max-w-6xl px-5">
@@ -97,6 +100,7 @@ next(); // 2`}</code></pre>
             </div>
           ))}
         </Reveal>
+        <AdsterraRect />
       </section>
 
       <section className="mx-auto mt-20 max-w-3xl px-5">

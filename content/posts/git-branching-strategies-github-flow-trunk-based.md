@@ -1,7 +1,7 @@
 ---
 title: "Git branching strategies: GitHub Flow, Git Flow and trunk-based development"
 description: "Compare the main Git branching strategies, when each one fits a team, how squash, merge and rebase differ, and what branch protection and release branches are for."
-date: "2026-11-13"
+date: "2026-10-31"
 category: "Git"
 readTime: "7 min read"
 links:

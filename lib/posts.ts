@@ -11,6 +11,7 @@ export type PostMeta = {
   category: string;
   readTime: string;
   links?: string[];
+  keywords?: string[];
 };
 
 const dir = path.join(process.cwd(), "content", "posts");
@@ -36,7 +37,7 @@ export function getPost(slug: string) {
   const html = (marked.parse(content) as string).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
     const text = inner.replace(/<[^>]+>/g, "");
     const id = slugify(text);
-    toc.push({ id, text });
+    toc.push({ id, text: text.replace(/^\d+\.\s*/, "") });
     return `<h2 id="${id}">${inner}</h2>`;
   });
   // Question headings ("## 1. What is X?") + their first paragraph become FAQ structured data.

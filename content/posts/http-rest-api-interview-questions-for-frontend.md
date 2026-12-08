@@ -1,7 +1,7 @@
 ---
 title: "HTTP and REST API interview questions for frontend developers"
 description: "HTTP methods, status codes, headers, caching, fetch error handling, REST design, authentication and pagination: the API questions frontend interviews ask, with examples."
-date: "2026-11-19"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "9 min read"
 links:

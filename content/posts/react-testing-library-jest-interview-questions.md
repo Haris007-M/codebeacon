@@ -1,7 +1,7 @@
 ---
 title: "React testing interview questions: Jest and React Testing Library"
 description: "How to test React components, what to test, queries and user events, mocking fetch, async tests and common mistakes, with examples for Jest and React Testing Library."
-date: "2026-11-25"
+date: "2026-10-31"
 category: "React"
 readTime: "8 min read"
 links:

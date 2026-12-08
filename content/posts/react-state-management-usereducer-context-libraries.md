@@ -1,7 +1,7 @@
 ---
 title: "React state management: useState, useReducer, Context and when to use a library"
 description: "How to choose between useState, useReducer, Context, server-state tools and libraries like Redux Toolkit, with examples and the interview answers that show good judgment."
-date: "2026-11-23"
+date: "2026-10-31"
 category: "React"
 readTime: "8 min read"
 links:

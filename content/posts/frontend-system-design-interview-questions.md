@@ -1,7 +1,7 @@
 ---
 title: "Frontend system design interview: how to design autocomplete, infinite scroll and a news feed"
 description: "A practical framework for frontend system design interviews, with worked answers for an autocomplete search box, infinite scroll and a news feed, covering state, caching and performance."
-date: "2026-11-11"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "9 min read"
 links:

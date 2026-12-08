@@ -1,7 +1,7 @@
 ---
 title: "25 TypeScript interview questions and answers with examples (2026)"
 description: "TypeScript interview questions on types vs interfaces, unknown vs any, generics, narrowing, utility types, keyof, mapped and conditional types, and typing React, with code examples."
-date: "2026-10-26"
+date: "2026-10-30"
 category: "TypeScript"
 readTime: "17 min read"
 links:

@@ -1,7 +1,7 @@
 ---
 title: "XSS, CSRF and CORS explained: frontend security interview questions"
 description: "The difference between XSS, CSRF and CORS, how React protects you, where to store tokens, what a preflight request is and how to fix the common CORS error."
-date: "2026-12-01"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "8 min read"
 links:

@@ -1,7 +1,7 @@
 ---
 title: "25 Next.js interview questions and answers with examples (2026)"
 description: "Next.js interview questions on the App Router, Server Components, rendering, caching, Server Actions, middleware, images and SEO, with clear answers and code examples."
-date: "2026-10-28"
+date: "2026-10-30"
 category: "Next.js"
 readTime: "18 min read"
 links:

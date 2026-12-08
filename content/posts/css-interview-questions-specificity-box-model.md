@@ -1,7 +1,7 @@
 ---
 title: "CSS interview questions: specificity, box model, positioning and stacking"
 description: "The CSS fundamentals interviewers test: specificity, the cascade, box-sizing, position, z-index and stacking contexts, units, variables and pseudo-classes, with examples."
-date: "2026-11-09"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "9 min read"
 links:

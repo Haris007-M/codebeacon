@@ -1,7 +1,7 @@
 ---
 title: "JavaScript coding interview problems with solutions: flatten, deep clone, memoize and more"
 description: "Ten common JavaScript coding challenges with clear solutions and explanations: flatten arrays, deep clone, once, memoize, compose, group by, retry with backoff and more."
-date: "2026-11-21"
+date: "2026-10-31"
 category: "JavaScript"
 readTime: "10 min read"
 links:

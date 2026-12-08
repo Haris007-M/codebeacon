@@ -1,7 +1,7 @@
 ---
 title: "Web accessibility (a11y) interview questions and answers (2026)"
 description: "Semantic HTML, keyboard access, ARIA, color contrast, focus management and testing: the accessibility questions frontend interviewers ask, with clear answers and code."
-date: "2026-11-29"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "9 min read"
 links:

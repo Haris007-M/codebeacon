@@ -1,7 +1,7 @@
 ---
 title: "Responsive design interview questions: mobile-first, media queries and container queries"
 description: "Mobile-first design, media queries, fluid typography with clamp, container queries, responsive images and testing: answers and code for frontend interviews."
-date: "2026-11-27"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "8 min read"
 links:

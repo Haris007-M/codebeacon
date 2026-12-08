@@ -8,18 +8,10 @@ import { artKey } from "@/components/Art";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import AdSlot from "@/components/AdSlot";
-import AuthorAvatar from "@/components/AuthorAvatar";
-import AuthorBox from "@/components/AuthorBox";
-import { AdsterraResponsive } from "@/components/Adsterra";
+import { AdsterraBanner, AdsterraNative, AdsterraRect, AdsterraSidebar } from "@/components/Adsterra";
 import { AD_SLOTS } from "@/lib/ads";
 import { getAllPosts, getPost, slugify } from "@/lib/posts";
-import { SITE_URL, SITE_NAME, AUTHOR } from "@/lib/site";
-
-// AdSense placement inside the article (0-based chunk index). The first ad comes after the intro,
-// the second only appears in longer articles so content always clearly outweighs ads.
-const AD_TOP_AFTER = 0;
-const AD_MID_AFTER = 3;
-const AD_MID_MIN_SECTIONS = 6;
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const generateStaticParams = () => getAllPosts().map((p) => ({ slug: p.slug }));
 
@@ -30,8 +22,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title, description,
     alternates: { canonical: `/blog/${params.slug}` },
-    keywords: [category, `${category} interview questions`, `${category} interview questions and answers`, "frontend interview", title],
-    authors: [{ name: AUTHOR.name, url: `${SITE_URL}/about#author` }],
+    keywords: [...(post.meta.keywords ?? []), category, `${category} interview questions`, `${category} interview questions and answers`, "frontend interview", title],
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
     openGraph: { type: "article", title, description, publishedTime: date, modifiedTime: date, section: category, tags: [category, "interview questions"], url: `/blog/${params.slug}` },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -43,14 +35,12 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   const { meta, html, toc, faq, words } = post;
   const url = `${SITE_URL}/blog/${meta.slug}`;
   const related = getAllPosts().filter((p) => p.slug !== meta.slug).sort((a, b) => Number(b.category === meta.category) - Number(a.category === meta.category)).slice(0, 2);
-  // Split the article at each <h2> so ads can sit between sections.
-  const sections = html.split(/(?=<h2 id=)/).filter((c) => c.trim());
   return (
     <>
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Person", name: AUTHOR.name, url: `${SITE_URL}/about#author` }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
+          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
             { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
@@ -67,13 +57,10 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             <Link href="/" className="hover:text-beam">Home</Link> / <Link href="/blog" className="hover:text-beam">Blog</Link> / <Link href={`/blog?topic=${slugify(meta.category)}`} className="hover:text-beam">{meta.category}</Link>
           </nav>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{meta.title}</h1>
-          <div className="mt-5 flex items-center gap-3 text-sea/80">
-            <AuthorAvatar size={40} className="ring-2 ring-white/20" />
-            <p className="text-sm">By <Link href="/about#author" rel="author" className="font-semibold text-sea hover:text-beam">{AUTHOR.name}</Link> · <time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time> · {meta.readTime}</p>
-          </div>
+          <p className="mt-4 text-sea/75"><time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time> · {meta.readTime}</p>
         </div>
       </header>
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mx-auto max-w-3xl px-5 py-12 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10">
       <article className="min-w-0">
         {toc.length > 2 && (
           <nav aria-label="Table of contents" className="mb-10 rounded-3xl border border-mist bg-white p-6">
@@ -83,13 +70,9 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             </ol>
           </nav>
         )}
-        {sections.map((chunk, i) => (
-          <div key={i}>
-            <div className="prose-post" dangerouslySetInnerHTML={{ __html: chunk }} />
-            {i === AD_TOP_AFTER && i < sections.length - 1 && <AdSlot slot={AD_SLOTS.postTop} />}
-            {i === AD_MID_AFTER && sections.length >= AD_MID_MIN_SECTIONS && <AdSlot slot={AD_SLOTS.postMid} />}
-          </div>
-        ))}
+        <AdSlot slot={AD_SLOTS.postTop} />
+        <AdsterraBanner unit="banner468" className="mb-10 hidden sm:flex" />
+        <div className="prose-post" dangerouslySetInnerHTML={{ __html: html }} />
         {meta.links && meta.links.length > 0 && (
           <section className="mt-14 rounded-3xl border border-mist bg-white p-6">
             <h2 className="flex items-center gap-2 text-xl font-bold"><BookMarked size={20} className="text-teal" /> Related resources</h2>
@@ -101,17 +84,14 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             </ul>
           </section>
         )}
-        <AuthorBox className="mt-10" />
         <AdSlot slot={AD_SLOTS.postBottom} />
-        {/* Footer banner from the second network (renders only when NEXT_PUBLIC_AD_MODE=live). */}
-        <AdsterraResponsive />
+        <AdsterraRect hideFromXl />
+        <AdsterraNative />
         <Banner title="Keep practicing" text="Follow the topic-by-topic checklist and turn what you read into interview-ready answers." href="/interview-prep" cta="Open interview prep" />
         <h2 className="text-2xl font-bold">Keep reading</h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
       </article>
-      <aside aria-label="Advertisements" className="hidden lg:block">
-        <div className="sticky top-24"><AdSlot slot={AD_SLOTS.sidebar} format="rectangle" minWidth={1024} className="my-0" /></div>
-      </aside>
+      <AdsterraSidebar />
       </div>
     </>
   );

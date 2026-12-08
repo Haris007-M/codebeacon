@@ -1,7 +1,7 @@
 ---
 title: "How browsers render a page: critical rendering path, reflow and repaint"
 description: "What happens between receiving HTML and seeing pixels: DOM, CSSOM, layout, paint and compositing, why scripts block rendering, and how to avoid layout thrashing."
-date: "2026-11-15"
+date: "2026-10-31"
 category: "Frontend"
 readTime: "8 min read"
 links:
