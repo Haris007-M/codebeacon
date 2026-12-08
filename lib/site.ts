@@ -4,8 +4,10 @@ export const SITE_DESC = "Free interview questions, answers and code examples fo
 // Change this to your real email address.
 export const EMAIL = "support@codebeacon.site";
 // Used by the author avatar and author boxes. Change these to your real details.
+
 export const AUTHOR = {
-  name: "Haris",        // your full name
-  initials: "H",        // shown in the round avatar if you have no photo, e.g. "HK"
+  name: "Haris",                 // your full name
+  initials: "H",
   role: "Frontend Developer",
+  bio: "I write clear interview questions and answers for frontend developers, with short answers and code you can run.", // change to your own bio
 };
