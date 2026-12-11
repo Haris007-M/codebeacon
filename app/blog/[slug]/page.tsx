@@ -7,6 +7,7 @@ import Cover from "@/components/Cover";
 import { artKey } from "@/components/Art";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
+import AuthorBox from "@/components/AuthorBox";
 import AdSlot from "@/components/AdSlot";
 import { AdsterraBanner, AdsterraNative, AdsterraRect, AdsterraSidebar } from "@/components/Adsterra";
 import { AD_SLOTS } from "@/lib/ads";
@@ -84,6 +85,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             </ul>
           </section>
         )}
+        <AuthorBox className="mt-10" />
         <AdSlot slot={AD_SLOTS.postBottom} />
         <AdsterraRect hideFromXl />
         <AdsterraNative />

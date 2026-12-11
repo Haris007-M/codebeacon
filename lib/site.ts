@@ -6,8 +6,9 @@ export const EMAIL = "support@codebeacon.site";
 // Used by the author avatar and author boxes. Change these to your real details.
 // commit
 export const AUTHOR = {
-  name: "Haris",                 // your full name
-  initials: "H",
-  role: "Frontend Developer",
-  bio: "I write clear interview questions and answers for frontend developers, with short answers and code you can run.", // change to your own bio
+  // Role-based on purpose: no personal name or photo is published. Replace name/initials later if you want to show a real name.
+  name: "CodeBeacon Founder & CEO",
+  initials: "CB",
+  role: "CEO, data scientist, 10+ years of experience",
+  bio: "A data scientist with a software engineering degree and more than ten years of experience in the field. They set the editorial direction for CodeBeacon: every guide aims to give a short answer you can say out loud, then the reasoning behind it.",
 };
