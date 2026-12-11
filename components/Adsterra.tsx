@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { SHOW_ADSTERRA } from "@/lib/ads";
 
 // Adsterra ad units. Keys come from your Adsterra dashboard (Websites > Get code).
 const HOST = "https://bauval.org";
@@ -21,6 +22,7 @@ const SIZES = { banner468: [468, 60], banner160: [160, 300], rect300: [300, 250]
 
 export function AdsterraBanner({ unit, className = "" }: { unit: keyof typeof SIZES; className?: string }) {
   const path = usePathname();
+  if (!SHOW_ADSTERRA) return null;
   const adKey = ADSTERRA[unit];
   const [width, height] = SIZES[unit];
   const html = `<!doctype html><html><head><style>html,body{margin:0;padding:0;overflow:hidden}</style></head><body>
@@ -50,6 +52,7 @@ function useMedia(query: string) {
 /** Page banner: 728x90 on tablets/desktops, 320x50 on phones. Only the matching one is loaded. */
 export function AdsterraResponsive({ className = "" }: { className?: string }) {
   const wide = useMedia("(min-width: 800px)");
+  if (!SHOW_ADSTERRA) return null;
   return (
     <div className={`my-14 flex justify-center ${wide === null ? "min-h-[90px]" : ""} ${className}`}>
       {wide === null ? null : <AdsterraBanner unit={wide ? "leader728" : "mobile320"} />}
@@ -60,6 +63,7 @@ export function AdsterraResponsive({ className = "" }: { className?: string }) {
 /** 300x250 rectangle, centred, with generous spacing so it is never next to a link or button. */
 export function AdsterraRect({ className = "", hideFromXl = false }: { className?: string; hideFromXl?: boolean }) {
   const small = useMedia("(max-width: 1279px)");
+  if (!SHOW_ADSTERRA) return null;
   if (hideFromXl && small !== true) return null; // the sidebar shows a 300x250 on wide screens
   return <div className={`my-14 flex justify-center ${className}`}><AdsterraBanner unit="rect300" /></div>;
 }
@@ -67,7 +71,7 @@ export function AdsterraRect({ className = "", hideFromXl = false }: { className
 /** 160x600 side banner, only on very wide and tall screens where it fits beside the content. */
 export function AdsterraTower() {
   const fits = useMedia("(min-width: 1536px) and (min-height: 780px)");
-  if (!fits) return null;
+  if (!SHOW_ADSTERRA || !fits) return null;
   return <aside className="fixed right-4 top-28 z-10"><AdsterraBanner unit="tower160" /></aside>;
 }
 
@@ -79,6 +83,7 @@ export function AdsterraTower() {
 export function AdsterraSidebar() {
   const wide = useMedia("(min-width: 1280px)");
   const tall = useMedia("(min-height: 960px)");
+  if (!SHOW_ADSTERRA) return null;
   return (
     <aside aria-label="Advertisement" className="hidden xl:block">
       {wide && (
@@ -97,7 +102,7 @@ export function AdsterraNative({ className = "" }: { className?: string }) {
   const path = usePathname();
   useEffect(() => {
     const box = ref.current;
-    if (!box) return;
+    if (!SHOW_ADSTERRA || !box) return;
     box.innerHTML = `<div id="container-${ADSTERRA.native}"></div>`;
     const s = document.createElement("script");
     s.async = true;
@@ -106,6 +111,7 @@ export function AdsterraNative({ className = "" }: { className?: string }) {
     box.appendChild(s);
     return () => { box.innerHTML = ""; };
   }, [path]);
+  if (!SHOW_ADSTERRA) return null;
   return (
     <div className={`my-10 ${className}`}>
       <p className="mb-1 text-center text-[11px] uppercase tracking-wider text-ink/40">Sponsored</p>
@@ -116,6 +122,6 @@ export function AdsterraNative({ className = "" }: { className?: string }) {
 
 /** Popunder: loads once per page view, only when enabled in env. */
 export function AdsterraPopunder() {
-  if (process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER !== "1") return null;
+  if (!SHOW_ADSTERRA || process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER !== "1") return null;
   return <Script id="adsterra-pop" strategy="lazyOnload" data-cfasync="false" src={`${HOST}/14/${ADSTERRA.popunder}`} />;
 }

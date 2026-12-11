@@ -4,3 +4,7 @@ export const AD_SLOTS = {
   postBottom: process.env.NEXT_PUBLIC_AD_SLOT_POST_BOTTOM,
   listing: process.env.NEXT_PUBLIC_AD_SLOT_LISTING,
 };
+
+// Adsterra shows only when NEXT_PUBLIC_AD_MODE=live. Anything else (or unset) keeps it off,
+// so the site stays clean while AdSense reviews it. Popunders also conflict with AdSense policy.
+export const SHOW_ADSTERRA = process.env.NEXT_PUBLIC_AD_MODE === "live";

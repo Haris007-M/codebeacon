@@ -38,6 +38,11 @@ export const viewport: Viewport = { themeColor: "#0B1F33", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <head>
+        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
+          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`} crossOrigin="anonymous" />
+        )}
+      </head>
       <body>
         <JsonLd data={{
           "@context": "https://schema.org",
