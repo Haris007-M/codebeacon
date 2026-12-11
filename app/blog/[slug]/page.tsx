@@ -35,7 +35,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   if (!post) notFound();
   const { meta, html, toc, faq, words } = post;
   const url = `${SITE_URL}/blog/${meta.slug}`;
-  const related = getAllPosts().filter((p) => p.slug !== meta.slug).sort((a, b) => Number(b.category === meta.category) - Number(a.category === meta.category)).slice(0, 2);
+  const related = getAllPosts().filter((p) => p.slug !== meta.slug).sort((a, b) => Number(b.category === meta.category) - Number(a.category === meta.category)).slice(0, 6);
   return (
     <>
       <JsonLd data={{
