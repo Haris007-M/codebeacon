@@ -89,7 +89,7 @@ export default function Hero() {
             Interview answers that <span className="text-beam">light the way.</span>
           </h1>
           <p className="hero-in mt-6 max-w-lg text-lg text-sea/80">
-            Real questions, clear explanations and the latest changes in React, Next.js, Tailwind CSS, GSAP, Git and frontend development.
+            Real questions, clear explanations and the latest changes in React, Next.js, TypeScript, modern CSS and AI tools for developers.
           </p>
           <div className="hero-in mt-9 flex flex-wrap gap-4">
             <Link href="/blog" className="inline-flex items-center gap-2 rounded-full bg-beam px-6 py-3 font-semibold text-ink transition hover:bg-white">

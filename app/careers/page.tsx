@@ -6,7 +6,7 @@ import JobBoard from "@/components/JobBoard";
 import { AdsterraResponsive } from "@/components/Adsterra";
 import { JOBS, PERKS } from "@/lib/jobs";
 
-export const metadata: Metadata = pageMeta({ title: "Careers", description: "Join CodeBeacon. Open roles for React, JavaScript, frontend and full stack developers, technical writers and SEO specialists — remote, on-site and hybrid.", path: "/careers", image: "/images/banners/about.webp" });
+export const metadata: Metadata = { ...pageMeta({ title: "Careers", description: "Join CodeBeacon. Open roles for React, JavaScript, frontend and full stack developers, technical writers and SEO specialists — remote, on-site and hybrid.", path: "/careers", image: "/images/banners/about.webp" }), robots: { index: false, follow: false } }; // hidden for now: not linked, not in the sitemap, noindex
 
 const values = [
   { icon: Globe2, title: "Work your way", text: "Remote, on-site and hybrid roles, with flexible hours." },

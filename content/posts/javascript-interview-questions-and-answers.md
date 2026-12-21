@@ -2,6 +2,7 @@
 title: "30 JavaScript interview questions and answers with examples (2026)"
 description: "Core JavaScript interview questions: var vs let, hoisting, closures, this, promises, async/await, the event loop, prototypes, equality, debounce and more, each with a code example."
 date: "2026-10-30"
+updated: "2026-12-21"
 category: "JavaScript"
 readTime: "20 min read"
 links:
@@ -10,7 +11,7 @@ links:
   - "javascript.info|https://javascript.info/"
 ---
 
-Every frontend interview tests JavaScript, whatever framework the job uses. These 30 questions cover the fundamentals interviewers check most, plus the classic "what does this print?" puzzles. For two of the hardest topics in depth, read [closures and the event loop](/blog/javascript-closures-and-event-loop).
+Every frontend interview tests JavaScript, whatever framework the job uses. These 30 questions cover the fundamentals interviewers check most, plus the classic "what does this print?" puzzles. For two of the hardest topics in depth, read closures and the event loop.
 
 ## 1. What is the difference between var, let and const?
 
@@ -135,37 +136,19 @@ console.log("4");
 
 A promise is an object representing a value that will be available later. It is pending, then either fulfilled or rejected. You handle it with `.then` and `.catch`, or with `await`.
 
-```js
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-wait(500).then(() => console.log("done"));
-```
+Chaining, error handling and the microtask ordering are covered in depth in the [Promises and async/await guide](/blog/javascript-promises-async-await-interview-questions).
 
 ## 13. What are Promise.all, allSettled, race and any?
 
 `all` waits for every promise and fails fast if one rejects. `allSettled` waits for all and gives each result. `race` settles with the first to finish. `any` resolves with the first to succeed.
 
-```js
-const [user, posts] = await Promise.all([getUser(), getPosts()]);
-const results = await Promise.allSettled([a(), b()]);
-// [{ status: "fulfilled", value }, { status: "rejected", reason }]
-```
+The full comparison, with examples of when to use each, is in the [Promises and async/await guide](/blog/javascript-promises-async-await-interview-questions).
 
 ## 14. How does async/await work, and how do you handle errors?
 
 `async` functions always return a promise. `await` pauses the function until a promise settles, without blocking the thread. Use `try/catch` for errors.
 
-```js
-async function loadUser(id) {
-  try {
-    const res = await fetch(`/api/users/${id}`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.error(err);
-    return null;
-  }
-}
-```
+Sequential vs parallel awaits, retries and cancellation are covered in the [Promises and async/await guide](/blog/javascript-promises-async-await-interview-questions).
 
 ## 15. What is prototypal inheritance?
 
@@ -347,6 +330,13 @@ const gen = ids();
 gen.next().value; // 1
 gen.next().value; // 2
 ```
+
+## What interviewers actually look for
+
+- **Predict, then explain.** Output questions ("what does this print?") test whether you can walk through the call stack, scope and the event loop in order. Think out loud.
+- **Mechanism, not memorisation.** "Closures remember their scope" is a start. Showing a counter or a loop-with-timeout example proves you can use the idea.
+- **Edge cases.** Mention `null` vs `undefined`, falsy values and what happens on errors. Interviewers notice who thinks about them unprompted.
+- **Small implementations.** Be ready to write debounce, throttle, a deep clone or `Promise.all` from scratch. Practise them in the [playground](/playground).
 
 ## Quick revision checklist
 

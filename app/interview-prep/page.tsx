@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { Code2, Layers, Braces, Palette, Clapperboard, GitBranch, Check } from "lucide-react";
+import { Code2, Layers, Braces, Palette, FileType, ShieldCheck, Check } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import { AdsterraResponsive, AdsterraRect, AdsterraTower } from "@/components/Adsterra";
 
-export const metadata: Metadata = pageMeta({ title: "Interview Prep", description: "A topic-by-topic checklist for React, Next.js, JavaScript, Tailwind CSS, animation and Git interviews.", path: "/interview-prep", image: "/images/banners/prep.webp" });
+export const metadata: Metadata = pageMeta({ title: "Interview Prep", description: "A topic-by-topic checklist for React, Next.js, JavaScript, TypeScript, CSS, web security and AI tools interviews.", path: "/interview-prep", image: "/images/banners/prep.webp" });
 
 const tracks = [
   { icon: Braces, name: "JavaScript", items: ["Closures and scope", "Event loop and promises", "this, prototypes, classes", "Array methods and ES6+"] },
   { icon: Code2, name: "React", items: ["Props vs state", "Hooks and effects", "Rendering and keys", "Performance and memoization"] },
   { icon: Layers, name: "Next.js", items: ["App Router and layouts", "Server vs client components", "SSG, SSR and ISR", "SEO and metadata"] },
-  { icon: Palette, name: "Tailwind CSS", items: ["Utility-first approach", "Responsive and dark mode", "Theme customization", "Component extraction"] },
-  { icon: Clapperboard, name: "GSAP and Framer Motion", items: ["Timelines and ScrollTrigger", "Cleanup in React", "AnimatePresence and layout", "Reduced motion"] },
-  { icon: GitBranch, name: "Git", items: ["Merge vs rebase", "Reset vs revert", "Stash and cherry-pick", "Resolving conflicts"] },
+  { icon: FileType, name: "TypeScript", items: ["any, unknown and never", "Narrowing and unions", "Generics and utility types", "Typing React code"] },
+  { icon: Palette, name: "Modern CSS", items: ["Container queries and :has()", "Cascade layers and nesting", "Grid, subgrid and dvh units", "Reduced motion and contrast"] },
+  { icon: ShieldCheck, name: "Security and performance", items: ["Cookies vs tokens, sessions vs JWT", "XSS, CSRF and CORS basics", "LCP, INP and CLS", "Measure before optimising"] },
 ];
 
 export default function InterviewPrep() {
@@ -35,7 +35,12 @@ export default function InterviewPrep() {
         ))}
       </Reveal>
       <div className="mx-auto max-w-6xl px-6">
-        <Link href="/blog" className="inline-flex rounded-full bg-ink px-6 py-3 font-semibold text-sea hover:bg-teal">Read the articles</Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/blog" className="inline-flex rounded-full bg-ink px-6 py-3 font-semibold text-sea hover:bg-teal">Read the articles</Link>
+          <Link href="/practice" className="inline-flex rounded-full border border-ink/20 px-6 py-3 font-semibold hover:border-teal hover:text-teal">Flashcards and quiz</Link>
+          <Link href="/mock-interview" className="inline-flex rounded-full border border-ink/20 px-6 py-3 font-semibold hover:border-teal hover:text-teal">Mock interview</Link>
+          <Link href="/playground" className="inline-flex rounded-full border border-ink/20 px-6 py-3 font-semibold hover:border-teal hover:text-teal">Coding playground</Link>
+        </div>
         <AdsterraResponsive className="!mt-20" />
       </div>
     </>

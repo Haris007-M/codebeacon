@@ -12,20 +12,20 @@ import AdSlot from "@/components/AdSlot";
 import { AdsterraBanner, AdsterraNative, AdsterraRect, AdsterraSidebar } from "@/components/Adsterra";
 import { AD_SLOTS } from "@/lib/ads";
 import { getAllPosts, getPost, slugify } from "@/lib/posts";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { SITE_URL, SITE_NAME, AUTHOR } from "@/lib/site";
 
 export const generateStaticParams = () => getAllPosts().map((p) => ({ slug: p.slug }));
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug);
   if (!post) return {};
-  const { title, description, date, category } = post.meta;
+  const { title, description, date, updated, category } = post.meta;
   return {
     title, description,
     alternates: { canonical: `/blog/${params.slug}` },
     keywords: [...(post.meta.keywords ?? []), category, `${category} interview questions`, `${category} interview questions and answers`, "frontend interview", title],
-    authors: [{ name: SITE_NAME, url: SITE_URL }],
-    openGraph: { type: "article", title, description, publishedTime: date, modifiedTime: date, section: category, tags: [category, "interview questions"], url: `/blog/${params.slug}` },
+    authors: [{ name: AUTHOR.name, url: AUTHOR.linkedin }],
+    openGraph: { type: "article", title, description, publishedTime: date, modifiedTime: updated ?? date, section: category, tags: [category, "interview questions"], url: `/blog/${params.slug}` },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -41,7 +41,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
+          { "@type": "BlogPosting", headline: meta.title, description: meta.description, image: [`${url}/opengraph-image`, `${SITE_URL}/images/covers/${artKey(meta.category)}.webp`], datePublished: meta.date, dateModified: meta.updated ?? meta.date, articleSection: meta.category, wordCount: words, inLanguage: "en", mainEntityOfPage: url, author: { "@type": "Person", name: AUTHOR.name, jobTitle: "Web developer", url: AUTHOR.linkedin, sameAs: [AUTHOR.linkedin] }, publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } } },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
             { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
@@ -58,7 +58,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             <Link href="/" className="hover:text-beam">Home</Link> / <Link href="/blog" className="hover:text-beam">Blog</Link> / <Link href={`/blog?topic=${slugify(meta.category)}`} className="hover:text-beam">{meta.category}</Link>
           </nav>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{meta.title}</h1>
-          <p className="mt-4 text-sea/75"><time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time> · {meta.readTime}</p>
+          <p className="mt-4 text-sea/75"><time dateTime={meta.date}>{new Date(meta.date).toLocaleDateString("en-US", { dateStyle: "long" })}</time>{meta.updated && meta.updated !== meta.date && <> · Updated <time dateTime={meta.updated}>{new Date(meta.updated).toLocaleDateString("en-US", { dateStyle: "long" })}</time></>} · {meta.readTime}</p>
         </div>
       </header>
       <div className="mx-auto max-w-3xl px-5 py-12 xl:grid xl:max-w-6xl xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-10">

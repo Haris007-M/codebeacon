@@ -21,14 +21,14 @@ const process = [
   { icon: RefreshCw, title: "Kept current", text: "Framework guidance changes. When a recommendation changes, for example a new React or Next.js release, we update the article instead of leaving outdated advice." },
 ];
 
-const topics = ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Git", "HTML and CSS", "Web performance and accessibility", "Frontend system design"];
+const topics = ["React and React 19", "Next.js and Server Components", "JavaScript and async code", "TypeScript", "Modern CSS", "Authentication and web security", "Core Web Vitals and performance", "AI tools for web developers (prompting, code review, MCP)"];
 
 export default function About() {
   return (
     <>
       <PageHeader art="about" title="About CodeBeacon" intro="A free resource for developers preparing for frontend interviews." />
       <div className="mx-auto max-w-3xl px-6 py-16 font-body text-lg leading-8 text-ink/90">
-        <p>CodeBeacon publishes interview questions, explanations and updates for React, Next.js, JavaScript, TypeScript, Tailwind CSS, GSAP, Framer Motion and Git.</p>
+        <p>CodeBeacon publishes interview questions, explanations and updates for React, Next.js, JavaScript, TypeScript, modern CSS, web security and performance, plus guides on the new skills developers are expected to have, such as working with AI coding tools. Alongside the articles there are free practice tools: <Link href="/practice" className="text-teal underline">flashcards and a quiz</Link>, a <Link href="/mock-interview" className="text-teal underline">mock interview timer</Link> and a <Link href="/playground" className="text-teal underline">coding playground</Link>.</p>
         <p className="mt-5">Many interview guides list questions without explaining the reasoning. Here, each article gives a short answer you can say out loud, then the detail behind it, so you understand the topic instead of memorizing it.</p>
         <p className="mt-5">The site is supported by advertising and, in the future, affiliate links to products we recommend. Content is never changed because of an advertiser.</p>
 
@@ -76,7 +76,7 @@ export default function About() {
             <p className="text-xl font-bold text-ink">{AUTHOR.name}</p>
             <p className="text-sm text-ink/60">{AUTHOR.role}</p>
             <p className="mt-3 text-base leading-7 text-ink/80">{AUTHOR.bio}</p>
-            <p className="mt-3 text-base leading-7 text-ink/80">With a background in data science and software engineering, the focus here is on correctness and clear reasoning: explaining why an answer is right, not just what to say.</p>
+            <p className="mt-3 text-base leading-7 text-ink/80">The focus here is on correctness and clear reasoning: explaining why an answer is right, not just what to say. Find Haris on <a href={AUTHOR.linkedin} target="_blank" rel="me noopener noreferrer" className="text-teal underline">LinkedIn</a>, or send a correction through the <Link href="/contact" className="text-teal underline">contact page</Link>.</p>
           </div>
         </div>
 

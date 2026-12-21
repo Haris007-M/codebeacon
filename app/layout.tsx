@@ -6,8 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
-import { AdsterraPopunder } from "@/components/Adsterra";
-import { SITE_URL, SITE_NAME, SITE_DESC } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESC, AUTHOR } from "@/lib/site";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-body" });
@@ -19,9 +18,9 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  keywords: ["React interview questions", "Next.js interview questions", "JavaScript interview questions", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Git interview questions", "frontend developer interview", "frontend interview preparation"],
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  keywords: ["React interview questions", "Next.js interview questions", "JavaScript interview questions", "TypeScript interview questions", "modern CSS", "AI tools for developers", "React 19", "frontend developer interview", "frontend interview preparation"],
+  authors: [{ name: AUTHOR.name, url: AUTHOR.linkedin }],
+  creator: AUTHOR.name,
   category: "technology",
   alternates: { canonical: "/", types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
   openGraph: { type: "website", url: SITE_URL, siteName: SITE_NAME, locale: "en_US", title, description: SITE_DESC },
@@ -58,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <Analytics />
-        <AdsterraPopunder />
       </body>
     </html>
   );

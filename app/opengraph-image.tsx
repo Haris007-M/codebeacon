@@ -10,7 +10,7 @@ export default function OG() {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "linear-gradient(135deg,#050d18,#0B1F33 60%,#0F766E)", color: "#EEF3F5" }}>
         <div style={{ fontSize: 40, color: "#FFB020", fontWeight: 700 }}>{"< CodeBeacon >"}</div>
         <div style={{ fontSize: 76, fontWeight: 800, marginTop: 24, lineHeight: 1.1 }}>Frontend interview answers that light the way</div>
-        <div style={{ fontSize: 32, marginTop: 28, opacity: 0.8 }}>React · Next.js · TypeScript · Tailwind · GSAP · Git</div>
+        <div style={{ fontSize: 32, marginTop: 28, opacity: 0.8 }}>React · Next.js · TypeScript · CSS · AI tools</div>
       </div>
     ),
     size

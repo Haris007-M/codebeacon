@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 import { SHOW_ADSTERRA } from "@/lib/ads";
 
 // Adsterra ad units. Keys come from your Adsterra dashboard (Websites > Get code).
@@ -14,7 +13,6 @@ const ADSTERRA = {
   tower160: "848169af32cea2a3ec28940a1139735e",    // 160x600
   leader728: "b5df7a1ab046f13bd0cae06bde019cf1",   // 728x90
   mobile320: "d0bd86f13e4e069cb2d91a31a1dbb719",   // 320x50
-  popunder: "e956c7639b62a42fe1f7045173b172ae",    // popunder (off unless NEXT_PUBLIC_ADSTERRA_POPUNDER=1)
 };
 
 /** iframe banner. Each one runs in its own iframe so several can sit on one page without clashing. */
@@ -120,8 +118,3 @@ export function AdsterraNative({ className = "" }: { className?: string }) {
   );
 }
 
-/** Popunder: loads once per page view, only when enabled in env. */
-export function AdsterraPopunder() {
-  if (!SHOW_ADSTERRA || process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER !== "1") return null;
-  return <Script id="adsterra-pop" strategy="lazyOnload" data-cfasync="false" src={`${HOST}/14/${ADSTERRA.popunder}`} />;
-}

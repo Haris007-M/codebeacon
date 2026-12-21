@@ -8,6 +8,7 @@ export type PostMeta = {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   category: string;
   readTime: string;
   links?: string[];

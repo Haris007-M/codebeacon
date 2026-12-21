@@ -1,3 +1,15 @@
 node_modules
 .next
 next-env.d.ts
+
+# local env files (never commit)
+.env
+.env.local
+.env.*.local
+
+# build / tooling output
+.vercel
+tsconfig.tsbuildinfo
+
+# career applications saved locally by /api/apply (contain personal data)
+applications/

@@ -1,7 +1,8 @@
 ---
 title: "Frontend developer interview roadmap: what to study and in what order"
-description: "A practical study plan covering HTML, CSS, JavaScript, React, Git and system design basics."
+description: "A practical, current study plan for frontend interviews: HTML, CSS, JavaScript, React, TypeScript, Git, system design basics, behavioral stories and how to work with AI tools, with a four-week schedule."
 date: "2026-10-02"
+updated: "2026-12-21"
 category: "Frontend"
 readTime: "8 min read"
 links:
@@ -36,13 +37,13 @@ Learn the reasoning behind the rules. Hooks must be called in the same order on 
 
 Git workflows, TypeScript basics, testing with Jest or Vitest, and how to debug in browser DevTools.
 
-Git questions are common even in junior interviews. You should be comfortable with branching, merge vs rebase, resolving conflicts and recovering with `reflog`, covered in [Git interview questions](/blog/git-interview-questions). For TypeScript, know types vs interfaces, generics, unions and narrowing. For DevTools, practise the Network panel (throttling, request waterfalls), the Performance panel and breakpoints in the Sources panel.
+Git questions are common even in junior interviews. You should be comfortable with branching, merge vs rebase, resolving conflicts and recovering with `reflog`, (and `git stash`, `git cherry-pick` and `git revert` for everyday cleanup). A good test is whether you can explain, in one sentence each, merge vs rebase and reset vs revert, and say which one is unsafe on a shared branch. For TypeScript, know types vs interfaces, generics, unions and narrowing. For DevTools, practise the Network panel (throttling, request waterfalls), the Performance panel and breakpoints in the Sources panel.
 
 ## Practice the format
 
 Do small coding exercises, build one real project you can walk through in detail, and prepare short stories about problems you solved.
 
-Interviews come in several formats: live coding, take-home tasks, a UI-building round, a system design round and a behavioural round. Practise each one separately. For UI rounds, build a small component (autocomplete, accordion, modal) in a time limit. For behavioural rounds, prepare structured stories using the guidance in behavioral interview questions for frontend developers.
+Interviews come in several formats: live coding, take-home tasks, a UI-building round, a system design round and a behavioural round. Practise each one separately. For UI rounds, build a small component (autocomplete, accordion, modal) in a time limit. For behavioural rounds, prepare structured stories using the STAR method: **S**ituation and **T**ask in one or two sentences, then the **A**ction *you* took (not the team), then the measurable **R**esult and what you learned. Prepare five stories (a bug you chased, a disagreement, a deadline, a mistake, something you improved) and rehearse them out loud.
 
 ## Accessibility and performance
 
@@ -105,7 +106,7 @@ function debounce(fn, ms) {
 const unique = (arr) => [...new Set(arr)];
 ```
 
-Debounce is a good example of a closure in practice: `timer` lives in the outer function scope and persists between calls. More problems with solutions are in JavaScript coding interview problems with solutions.
+Debounce is a good example of a closure in practice: `timer` lives in the outer function scope and persists between calls. More problems with solutions are in [JavaScript coding interview problems](/blog/javascript-coding-interview-problems-with-solutions).
 
 ## Projects that impress interviewers
 
@@ -113,9 +114,17 @@ A searchable list with filters, a form with validation, and a dashboard that fet
 
 Interviewers usually ask three things about a project: why you chose that structure, what went wrong, and what you would change. Prepare answers about state management choices, error and loading handling, accessibility and testing. A small project you understand fully is stronger than a large one you cannot explain. Keep the code readable, write a short README and make sure it runs from a clean clone.
 
+## Learn how to work with AI tools
+
+Interviewers now ask how you use AI coding assistants, and many teams expect it. Know how to write a clear prompt ([AI prompting for web developers](/blog/ai-prompting-for-web-developers)), how to review generated code before trusting it ([reviewing AI-generated code](/blog/how-to-review-ai-generated-code)) and what the Model Context Protocol is ([MCP explained](/blog/model-context-protocol-mcp-explained-for-frontend-developers)). Also keep up with the framework itself: [what's new in React 19](/blog/whats-new-in-react-19-interview-questions) and [modern CSS features](/blog/modern-css-features-interview-questions).
+
+## Use the practice tools
+
+Reading is not practice. Test yourself with the [flashcards and quiz](/practice), solve problems in the [coding playground](/playground) and rehearse under time pressure with the [mock interview timer](/mock-interview).
+
 ## Do not skip system design basics
 
-Even for non-senior roles, expect at least a simple "how would you build this?" question. Practise breaking a UI into components, deciding where state lives, handling data fetching, caching, errors and accessibility, and naming trade-offs. The post on [frontend system design interview questions](/blog/frontend-system-design-interview-questions) shows how to structure these answers.
+Even for non-senior roles, expect at least a simple "how would you build this?" question. Practise breaking a UI into components, deciding where state lives, handling data fetching, caching, errors and accessibility, and naming trade-offs. The post on frontend system design interview questions shows how to structure these answers.
 
 ## Common mistakes
 

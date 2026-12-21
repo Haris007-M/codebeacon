@@ -8,6 +8,7 @@ import Reveal from "@/components/Reveal";
 import { SITE_URL, SITE_NAME, EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false }, // hidden for now
   ...pageMeta({
     title: "Web Development Services & Custom Software",
     description: "Custom Trading CRM, HRM, restaurant order management and law firm management systems, plus websites, web applications and portals built with React, Next.js and TypeScript.",

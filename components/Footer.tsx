@@ -4,8 +4,8 @@ import Logo from "@/components/Logo";
 import { getCategories } from "@/lib/posts";
 import { EMAIL } from "@/lib/site";
 
-const explore = [["Home", "/"], ["Blog", "/blog"], ["Interview Prep", "/interview-prep"], ["FAQ", "/faq"]];
-const company = [["Services", "/services"], ["Careers", "/careers"], ["About", "/about"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]];
+const explore = [["Home", "/"], ["Blog", "/blog"], ["Interview Prep", "/interview-prep"], ["Practice", "/practice"], ["Mock Interview", "/mock-interview"], ["Playground", "/playground"], ["FAQ", "/faq"]];
+const company = [["About", "/about"], ["Contact", "/contact"], ["Privacy Policy", "/privacy-policy"]];
 const col = "flex flex-col text-sm text-sea/75 md:gap-2.5";
 const item = "flex min-h-11 items-center rounded-xl px-3 -mx-3 active:bg-white/10 hover:text-beam md:min-h-0 md:p-0 md:m-0";
 

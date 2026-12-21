@@ -1,7 +1,7 @@
 ---
-title: "Frontend authentication explained: sessions, JWT, OAuth and cookies (interview guide)"
-description: "How login really works in a web app: cookies vs localStorage, session vs JWT, OAuth and OpenID Connect, refresh tokens, CSRF and XSS, with answers you can say in an interview."
-date: "2026-12-11"
+title: "Frontend Authentication and Web Security: Sessions, JWT, OAuth, XSS, CSRF and CORS"
+description: "How login really works in a web app and how it gets attacked: cookies vs localStorage, session vs JWT, OAuth and OpenID Connect with PKCE, refresh tokens, XSS, CSRF and CORS, with answers you can say in an interview."
+date: "2026-12-21"
 category: "Frontend"
 readTime: "12 min read"
 links:
@@ -11,7 +11,7 @@ links:
   - "OAuth 2.0 simplified|https://www.oauth.com/"
 ---
 
-Authentication is a favourite topic for mid-level and senior frontend interviews because it touches browsers, networks and security at once. A frontend developer does not need to build an identity system, but they must understand how login state is stored, sent and attacked. This guide explains it in plain terms. It builds on [XSS, CSRF and CORS explained](/blog/xss-csrf-cors-explained), so read that if those terms are new.
+Authentication is a favourite topic for mid-level and senior frontend interviews because it touches browsers, networks and security at once. A frontend developer does not need to build an identity system, but they must understand how login state is stored, sent and attacked. This guide explains it in plain terms. It builds on XSS, CSRF and CORS explained, so read that if those terms are new.
 
 ## 1. What is the difference between authentication and authorization?
 
@@ -173,6 +173,33 @@ With a pure stateless JWT, "logout" only removes the token from the client; the 
 7. Skipping rate limiting and lockout on login endpoints (a backend issue worth mentioning).
 8. Leaking whether an email exists through different error messages.
 
+## 16. What is CORS, and is it a security feature?
+
+Browsers follow the **same-origin policy**: JavaScript on one origin cannot read responses from another unless that server allows it. An origin is the combination of scheme, host and port. CORS (Cross-Origin Resource Sharing) is the set of response headers a server uses to say "this other origin may read my responses".
+
+```
+Access-Control-Allow-Origin: https://app.example.com
+```
+
+**It is not a defence for your API.** CORS only controls what *browsers* let JavaScript read. `curl`, a script or another server can call your API without caring about it, so you still need real authentication and authorization. It protects users from malicious websites reading their data, not your server from callers.
+
+**Preflight.** For requests that could be dangerous (custom headers such as `Authorization`, or methods like PUT and DELETE) the browser first sends an `OPTIONS` request. The server answers with the origins, methods and headers it allows, and if the answer is no, the real request is never sent.
+
+```
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Content-Type, Authorization
+Access-Control-Max-Age: 600
+```
+
+**Fixing "blocked by CORS policy".** Fix it on the *server* by returning the right headers, because the browser enforces the rule and the frontend cannot override it. Allow the exact origin you need. If requests send cookies (`credentials: "include"`), the server must return a specific origin, not `*`, plus `Access-Control-Allow-Credentials: true`. In development you can avoid CORS by proxying through your own server, for example a Next.js route handler or rewrite.
+
+## What interviewers actually look for
+
+- **The threat model, not the acronym.** For each defence, say which attack it stops: HttpOnly limits what XSS can steal, SameSite and tokens stop CSRF, CORS limits cross-site reads.
+- **A defensible default.** "An HttpOnly, Secure, SameSite cookie plus CSRF protection" is a strong answer to the storage question. Say why you would deviate from it.
+- **Server-side enforcement.** Hiding a button is not authorization. Interviewers listen for where the check really happens.
+- **No false security.** Knowing that CORS is not API protection and that JWTs are not automatically safer than sessions marks real experience.
+
 ## Quick revision checklist
 
 - Authentication is identity; authorization is permission.
@@ -185,4 +212,4 @@ With a pure stateless JWT, "logout" only removes the token from the client; the 
 - Client-side route guards are not security; check on the server.
 - Logout must clear server and client state.
 
-Next, practise explaining these ideas aloud with our [frontend developer interview questions and answers](/blog/frontend-developer-interview-questions-and-answers) and the [HTTP and REST API guide](/blog/http-rest-api-interview-questions-for-frontend).
+Next, practise explaining these ideas aloud with the [mock interview timer](/mock-interview) and the [flashcards](/practice), and follow the [frontend interview roadmap](/blog/frontend-developer-interview-roadmap) for what to study next.

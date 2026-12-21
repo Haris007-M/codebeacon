@@ -10,16 +10,17 @@ const groups = [
     { href: "/", label: "Home" },
     { href: "/blog", label: "Blog" },
     { href: "/interview-prep", label: "Interview Prep" },
+    { href: "/practice", label: "Practice" },
+    { href: "/mock-interview", label: "Mock Interview" },
+    { href: "/playground", label: "Playground" },
     { href: "/faq", label: "FAQ" },
   ] },
   { title: "Company", links: [
-    { href: "/services", label: "Services" },
-    { href: "/careers", label: "Careers" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ] },
 ];
-const desktop = ["/", "/blog", "/interview-prep", "/services", "/careers", "/about", "/faq"]
+const desktop = ["/", "/blog", "/interview-prep", "/practice", "/mock-interview", "/playground", "/about"]
   .map((h) => groups.flatMap((g) => g.links).find((l) => l.href === h)!);
 
 export default function Navbar() {

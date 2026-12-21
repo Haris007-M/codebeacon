@@ -13,7 +13,7 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const job = getJob(params.slug);
   if (!job) return {};
-  return pageMeta({ title: `${job.title} (${job.workplace}) — Careers`, description: job.summary, path: `/careers/${job.slug}`, image: "/images/banners/about.webp" });
+  return { ...pageMeta({ title: `${job.title} (${job.workplace}) — Careers`, description: job.summary, path: `/careers/${job.slug}`, image: "/images/banners/about.webp" }), robots: { index: false, follow: false } };
 }
 
 function List({ title, items }: { title: string; items: string[] }) {

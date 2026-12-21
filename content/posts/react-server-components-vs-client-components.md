@@ -2,6 +2,7 @@
 title: "React Server Components vs Client Components: interview questions and answers"
 description: "What Server Components are, when to use 'use client', how data flows between them, and the mistakes interviewers love to ask about."
 date: "2026-12-11"
+updated: "2026-12-21"
 category: "Next.js"
 readTime: "11 min read"
 links:
@@ -216,7 +217,7 @@ Caching behaviour has changed between Next.js versions, so do not memorize a fix
 - Data can be **revalidated** after a time interval (incremental regeneration) or **on demand** after a change, for example by calling `revalidatePath` or `revalidateTag` from a Server Action.
 - Reading request-specific data such as cookies or headers makes a route **dynamic**, so it renders per request.
 
-For the full picture of rendering modes, see our guide to [SSR, SSG and ISR in Next.js](/blog/nextjs-rendering-ssr-ssg-isr).
+For the full picture of rendering modes, see our guide to [Next.js interview questions](/blog/nextjs-interview-questions-and-answers).
 
 ## 13. What mistakes do developers make with Server and Client Components?
 
@@ -256,4 +257,4 @@ This structure gives you fast first paint, a small bundle and working interactiv
 - Treat Server Actions like public API endpoints: validate and authorize.
 - Never put secrets in `NEXT_PUBLIC_` variables.
 
-If you are also preparing the broader Next.js topics, continue with [Next.js interview questions and answers](/blog/nextjs-interview-questions-and-answers) and the comparison of the [App Router and Pages Router](/blog/nextjs-app-router-vs-pages-router).
+If you are also preparing the broader Next.js topics, continue with [Next.js interview questions and answers](/blog/nextjs-interview-questions-and-answers) which includes an App Router vs Pages Router comparison table.

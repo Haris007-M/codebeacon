@@ -2,6 +2,7 @@
 title: "JavaScript Promises and async/await: interview questions and answers"
 description: "Promise states, chaining, error handling, Promise.all vs allSettled, async/await pitfalls and the output-prediction puzzles interviewers set."
 date: "2026-12-11"
+updated: "2026-12-21"
 category: "JavaScript"
 readTime: "12 min read"
 links:
@@ -11,7 +12,7 @@ links:
   - "javascript.info: Promises, async/await|https://javascript.info/async"
 ---
 
-Asynchronous JavaScript is one of the most reliable interview topics, because it tests three things at once: how the language works, how you handle errors, and whether you can reason about the order in which code runs. This guide covers the questions in a sensible order, from the basics to the puzzles. If you want the engine-level view first, read [closures and the event loop](/blog/javascript-closures-and-event-loop).
+Asynchronous JavaScript is one of the most reliable interview topics, because it tests three things at once: how the language works, how you handle errors, and whether you can reason about the order in which code runs. This guide covers the questions in a sensible order, from the basics to the puzzles. If you want the engine-level view first, read [JavaScript interview questions](/blog/javascript-interview-questions-and-answers).
 
 ## 1. What is a Promise?
 
@@ -252,6 +253,14 @@ In React, this is exactly how you avoid setting state from an outdated request i
 
 `Promise.resolve(value)` is a shortcut for a Promise that is already fulfilled with `value`. If `value` is itself a Promise, it returns that Promise. It is useful for starting a chain or normalizing a value that might or might not be a Promise.
 
+## What newer APIs make this easier?
+
+- **`Promise.withResolvers()`** (ES2024) returns `{ promise, resolve, reject }`, so you no longer need to capture `resolve` and `reject` from inside a `new Promise` callback. Useful for wrapping events or building deferred values.
+- **`AbortSignal.timeout(ms)`** creates a signal that aborts after a delay, so a request timeout is one line: `fetch(url, { signal: AbortSignal.timeout(5000) })`.
+- **`AbortSignal.any([a, b])`** combines signals, for example a user cancel and a timeout.
+
+Check browser and Node support before relying on them, and keep the older patterns in mind because interviews and legacy code still use them.
+
 ## Common mistakes to avoid
 
 1. Forgetting `return` inside `.then()`.
@@ -261,6 +270,13 @@ In React, this is exactly how you avoid setting state from an outdated request i
 5. Using `async` inside `forEach` and expecting it to wait.
 6. Mixing `.then()` chains and `await` in the same function so the flow is hard to follow.
 7. Throwing strings instead of `Error` objects, which loses the stack trace.
+
+## What interviewers actually look for
+
+- **Ordering.** "Predict the output" questions test the microtask queue. Practise explaining the order step by step.
+- **Error handling.** Where does the error go, and who catches it? Unhandled rejections are a common weak spot.
+- **Parallel vs sequential.** Recognise accidental sequential `await` in a loop and know when to use `Promise.all` or limit concurrency.
+- **Real-world patterns.** Retry, timeout and cancellation come up often. Try retry in the [playground](/playground).
 
 ## Quick revision checklist
 

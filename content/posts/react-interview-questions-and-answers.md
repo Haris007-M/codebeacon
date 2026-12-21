@@ -2,6 +2,7 @@
 title: "25 React interview questions and answers with examples (2026)"
 description: "The React interview questions asked most in 2026: rendering, state, hooks, keys, context, Suspense, Server Components and performance, each with a short answer and a code example."
 date: "2026-10-30"
+updated: "2026-12-21"
 category: "React"
 readTime: "18 min read"
 links:
@@ -10,7 +11,9 @@ links:
   - "Server Components|https://react.dev/reference/rsc/server-components"
 ---
 
-These are the React questions that come up again and again in frontend interviews, from junior screens to senior rounds. Each answer is short enough to say out loud, with a code example you can sketch on a whiteboard. For a deeper look at hooks, read our [React Hooks interview questions](/blog/react-hooks-interview-questions).
+These are the React questions that come up again and again in frontend interviews, from junior screens to senior rounds. Each answer is short enough to say out loud, with a code example you can sketch on a whiteboard. For a deeper look at hooks, read our React Hooks interview questions.
+
+React 19 added Actions, `useActionState`, `useOptimistic` and `use`; those are covered in [what's new in React 19](/blog/whats-new-in-react-19-interview-questions).
 
 ## 1. What is React and why would you use it?
 
@@ -279,13 +282,7 @@ function Modal({ children }) {
 
 Server Components run only on the server. They can read from a database or file system directly, and their code never ships to the browser, which cuts bundle size. They cannot use state, effects or browser APIs. Add `"use client"` at the top of a file to make it a Client Component when you need interactivity. Frameworks like Next.js use Server Components by default.
 
-```jsx
-// Server Component (default in Next.js App Router)
-export default async function Posts() {
-  const posts = await db.post.findMany();
-  return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;
-}
-```
+For the full picture, read [Server vs Client Components](/blog/react-server-components-vs-client-components).
 
 ## 24. What are useTransition and useDeferredValue?
 
@@ -302,7 +299,14 @@ function onChange(e) {
 
 ## 25. How do you optimize a slow React app?
 
-Measure first with the React DevTools Profiler. Then the usual fixes are: keep state close to where it is used so fewer components re-render, memoize expensive work, virtualize long lists (react-window or TanStack Virtual), code-split with `lazy`, avoid creating new objects in props on every render, and move non-interactive parts to Server Components. Our [React performance guide](/blog/react-performance-optimization) goes into each one.
+Measure first with the React DevTools Profiler. Then the usual fixes are: keep state close to where it is used so fewer components re-render, memoize expensive work, virtualize long lists (react-window or TanStack Virtual), code-split with `lazy`, avoid creating new objects in props on every render, and move non-interactive parts to Server Components. Our React performance guide goes into each one.
+
+## What interviewers actually look for
+
+- **Rendering, not syntax.** Most React questions are really "do you understand when and why a component re-renders?" Tie every answer back to that.
+- **A reason for each hook.** Do not say "I use useEffect for side effects" and stop. Say what it synchronizes with, and when you would not use it.
+- **Trade-offs over absolutes.** "It depends on how much state is shared and how often it changes" is a better answer than naming one library.
+- **Clean follow-ups.** Expect "why?" after every answer. If you can explain the reason in one more sentence, you pass the question.
 
 ## Quick revision checklist
 

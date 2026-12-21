@@ -2,6 +2,7 @@
 title: "25 TypeScript interview questions and answers with examples (2026)"
 description: "TypeScript interview questions on types vs interfaces, unknown vs any, generics, narrowing, utility types, keyof, mapped and conditional types, and typing React, with code examples."
 date: "2026-10-30"
+updated: "2026-12-21"
 category: "TypeScript"
 readTime: "17 min read"
 links:
@@ -10,7 +11,7 @@ links:
   - "React TypeScript Cheatsheet|https://react-typescript-cheatsheet.netlify.app/"
 ---
 
-Most frontend job posts now list TypeScript, and interviewers use it to check whether you can model data safely. These 25 questions go from basics to advanced types. For a deep dive into one topic, see [TypeScript generics explained](/blog/typescript-generics-explained).
+Most frontend job posts now list TypeScript, and interviewers use it to check whether you can model data safely. These 25 questions go from basics to advanced types. For a deep dive into one topic, see TypeScript generics explained.
 
 ## 1. What is TypeScript and why use it?
 
@@ -314,6 +315,13 @@ const inputRef = useRef<HTMLInputElement>(null);
   }
 }
 ```
+
+## What interviewers actually look for
+
+- **Types as a tool.** Interviewers want to hear that types catch real bugs and document intent, not that you annotate everything.
+- **Narrowing over casting.** Reaching for `as` or `any` is a red flag. Showing a type guard or discriminated union is a green one.
+- **Generics in plain words.** Explain a generic as "a type parameter that lets one function work for many types while keeping the link between input and output".
+- **Practical examples.** Typing an API response, a React component or a reducer shows more than reciting utility type names.
 
 ## Quick revision checklist
 

@@ -2,6 +2,7 @@
 title: "JavaScript coding interview problems with solutions: flatten, deep clone, memoize and more"
 description: "Ten common JavaScript coding challenges with clear solutions and explanations: flatten arrays, deep clone, once, memoize, compose, group by, retry with backoff and more."
 date: "2026-10-31"
+updated: "2026-12-21"
 category: "JavaScript"
 readTime: "10 min read"
 links:
@@ -136,6 +137,8 @@ function groupBy(arr, key) {
 groupBy([{ type: "a", n: 1 }, { type: "b", n: 2 }, { type: "a", n: 3 }], "type");
 // { a: [{...}, {...}], b: [{...}] }
 ```
+
+Modern JavaScript (ES2024) also has this built in as `Object.groupBy(items, (item) => item.type)`, and `Map.groupBy` when keys are not strings. It is supported in current browsers and Node 21 and later, but interviewers still ask you to write it by hand to see how you use `reduce`. Try it in the [playground](/playground).
 
 ## 8. Check whether a string is a palindrome, or two strings are anagrams
 

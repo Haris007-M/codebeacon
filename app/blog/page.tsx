@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import { AdsterraResponsive, AdsterraSidebar } from "@/components/Adsterra";
 import { getAllPosts, getCategories } from "@/lib/posts";
 
-export const metadata: Metadata = pageMeta({ title: "Blog: Frontend Interview Questions and Answers", description: "Interview questions with clear answers and code examples for React, Next.js, JavaScript, TypeScript, Tailwind CSS, GSAP, Framer Motion and Git.", path: "/blog", image: "/images/banners/blog.webp" });
+export const metadata: Metadata = pageMeta({ title: "Blog: Frontend Interview Questions and Answers", description: "Interview questions with clear answers and code examples for React, Next.js, JavaScript, TypeScript, modern CSS, web security and performance, and AI tools for developers.", path: "/blog", image: "/images/banners/blog.webp" });
 
 export default function BlogIndex({ searchParams }: { searchParams: { topic?: string } }) {
   const cats = getCategories();

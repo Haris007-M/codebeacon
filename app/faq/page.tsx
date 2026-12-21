@@ -8,7 +8,7 @@ import { AdsterraResponsive, AdsterraRect, AdsterraTower } from "@/components/Ad
 export const metadata: Metadata = pageMeta({ title: "FAQ", description: "Answers to common questions about CodeBeacon and frontend interview preparation.", path: "/faq", image: "/images/banners/faq.webp" });
 
 const faqs = [
-  ["What is CodeBeacon?", "A free site with interview questions, answers and updates for frontend developers working with React, Next.js, JavaScript, TypeScript, Tailwind CSS, GSAP, Framer Motion and Git."],
+  ["What is CodeBeacon?", "A free site with interview questions, answers and updates for frontend developers working with React, Next.js, JavaScript, TypeScript, modern CSS, web security and performance, and AI tools for developers."],
   ["Is the content free?", "Yes. All articles are free to read. The site is supported by ads."],
   ["Who is it for?", "Beginners preparing for a first role through to experienced developers refreshing the fundamentals."],
   ["How often is new content added?", "We publish new articles regularly and update older ones when frameworks change."],
