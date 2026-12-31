@@ -5,7 +5,7 @@ import { AUTHOR } from "@/lib/site";
 // "Published by" card shown at the end of every article.
 export default function AuthorBox({ className = "" }: { className?: string }) {
   return (
-    <section aria-label="About the author" className={`flex items-start gap-4 rounded-3xl border border-mist bg-white p-6 ${className}`}>
+    <section aria-label="About the author" className={`flex items-start gap-4 panel p-6 ${className}`}>
       <AuthorAvatar size={64} />
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">Written by</p>

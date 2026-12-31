@@ -10,7 +10,8 @@ export default function Privacy() {
       <PageHeader art="privacy" title="Privacy Policy" intro="Last updated: December 2026" />
       <div className="prose-post mx-auto px-6 py-16">
         <h2>Information we collect</h2>
-        <p>CodeBeacon does not require an account and does not collect names, emails or phone numbers through the site. Our servers and hosting provider may record standard technical data such as IP address, browser type and pages visited.</p>
+        <p>CodeBeacon does not require an account, and you can read everything without giving your name, email or phone number. Our servers and hosting provider may record standard technical data such as IP address, browser type and pages visited.</p>
+        <p>If you write to us or order a product, we use the details you send (such as your name, email, business name and city) to reply, to prepare the order and to deliver it. Product orders are sent through WhatsApp, so WhatsApp also handles those messages under its own privacy policy.</p>
         <h2>Cookies and analytics</h2>
         <p>We may use cookies and analytics tools to understand how visitors use the site and to improve it. You can disable cookies in your browser settings.</p>
         <p>We use <strong>Google Analytics 4</strong>, provided by Google, to measure traffic: which pages are read, how long visitors stay and roughly where they come from (country level). Google Analytics uses cookies and similar identifiers. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.</p>
@@ -30,7 +31,7 @@ export default function Privacy() {
         <h2>External links</h2>
         <p>The site links to other websites. We are not responsible for their content or privacy practices.</p>
         <h2>Your rights</h2>
-        <p>Depending on where you live (for example the EEA, United Kingdom or California) you may have the right to ask what data we hold, to have it corrected or deleted, and to object to certain processing. We do not directly collect personal details such as your name or email through the site, so most data is held by the services listed above; you can use their tools to manage it. For any request, contact us using the details below.</p>
+        <p>Depending on where you live (for example the EEA, United Kingdom or California) you may have the right to ask what data we hold, to have it corrected or deleted, and to object to certain processing. Apart from messages and orders you send us, we do not collect personal details such as your name or email, so most data is held by the services listed above; you can use their tools to manage it. For any request, contact us using the details below.</p>
         <h2>Data retention and security</h2>
         <p>We do not keep a user database. Analytics data is retained according to the settings of our analytics provider. The site is served over HTTPS.</p>
         <h2>Children</h2>

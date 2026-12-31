@@ -16,7 +16,7 @@ export default function ThankYou({ searchParams }: { searchParams: { job?: strin
   const job = searchParams.job ? getJob(searchParams.job) : undefined;
   return (
     <div className="mx-auto max-w-4xl px-5 py-14 md:py-20">
-      <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 text-center text-sea md:px-12 md:py-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-center text-sea md:px-12 md:py-16">
         <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal/35 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-beam/15 blur-3xl" />
         <div className="relative">
@@ -35,7 +35,7 @@ export default function ThankYou({ searchParams }: { searchParams: { job?: strin
       <h2 className="mt-14 text-center text-2xl font-bold">What happens next</h2>
       <ol className="mt-6 grid gap-4 sm:grid-cols-3">
         {steps.map(({ icon: Icon, title, text }, i) => (
-          <li key={title} className="rounded-3xl border border-mist bg-white p-6">
+          <li key={title} className="panel p-6">
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-beam text-sm font-extrabold text-ink">{i + 1}</span>
               <Icon className="text-teal" size={22} />

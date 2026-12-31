@@ -16,7 +16,7 @@ export default function PlaygroundPage() {
   return (
     <>
       <PageHeader art="prep" title="Coding playground" intro="Solve classic interview problems and watch the tests pass. Your code runs in your browser, nothing is uploaded." />
-      <div className="mx-auto max-w-6xl px-5 py-12">
+      <div className="mx-auto max-w-7xl px-5 py-12">
         <Playground />
         <section className="mt-16 max-w-3xl border-t border-mist pt-10 font-body text-lg leading-8 text-ink/85">
           <h2 className="font-display text-2xl font-bold text-ink">Why these problems?</h2>

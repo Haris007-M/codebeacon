@@ -1,17 +1,20 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function PageHeader({ title, intro, art = "frontend" }: { title: string; intro: string; art?: string }) {
+export default function PageHeader({ title, intro, art = "frontend", trail = [] }: { title: string; intro: string; art?: string; trail?: { label: string; href: string }[] }) {
   return (
-    <div className="relative overflow-hidden bg-ink text-sea">
-      <Image src={`/images/banners/${art}.webp`} alt="" fill priority sizes="100vw" className="object-cover object-right" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#050d18] via-[#050d18]/75 to-transparent md:via-[#050d18]/40" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-beam/60 to-transparent" />
-      <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-28">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-beam backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-beam" /> CodeBeacon
-        </span>
-        <h1 className="mt-5 max-w-2xl text-3xl font-extrabold tracking-tight drop-shadow-sm sm:text-4xl md:text-6xl">{title}</h1>
-        <p className="mt-4 max-w-xl text-base text-sea/80 md:text-lg">{intro}</p>
+    <div className="mx-auto max-w-[92rem] px-3 sm:px-5">
+      <div className="relative flex min-h-[20rem] flex-col justify-end overflow-clip rounded-[2rem] bg-ink text-sea sm:rounded-[2.5rem] md:min-h-[27rem]">
+        <Image src={`/images/banners/${art}.webp`} alt="" fill priority sizes="100vw" className="hero-scene object-cover object-right" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#050d18] via-[#050d18]/85 to-[#050d18]/30 md:to-transparent md:via-[#050d18]/40" />
+        <div className="relative px-6 pb-9 pt-16 sm:px-12 md:pb-14">
+          <nav aria-label="Breadcrumb" className="hero-up text-sm text-sea/80">
+            <Link href="/" className="hover:text-beam">CodeBeacon</Link>
+            {trail.map((t) => <span key={t.href}> / <Link href={t.href} className="hover:text-beam">{t.label}</Link></span>)}
+          </nav>
+          <h1 className="mt-4 max-w-3xl text-balance text-4xl font-medium !leading-[1.05] tracking-[-0.03em] sm:text-5xl md:text-[4.25rem]">{title}</h1>
+          <p className="hero-up mt-5 max-w-xl text-base text-sea/85 md:text-lg" style={{ ["--i" as string]: 1 }}>{intro}</p>
+        </div>
       </div>
     </div>
   );

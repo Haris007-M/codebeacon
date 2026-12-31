@@ -20,7 +20,7 @@ export default function JobBoard({ jobs }: { jobs: Job[] }) {
 
   return (
     <div>
-      <div className="rounded-3xl border border-mist bg-white p-4 shadow-sm sm:p-5">
+      <div className="panel p-4 shadow-sm sm:p-5">
         <label className="relative block">
           <span className="sr-only">Search jobs</span>
           <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" size={18} />
@@ -53,7 +53,7 @@ export default function JobBoard({ jobs }: { jobs: Job[] }) {
         <ul className="mt-4 grid gap-4">
           {list.map((j) => (
             <li key={j.slug}>
-              <Link href={`/careers/${j.slug}`} className="group flex flex-col gap-4 rounded-3xl border border-mist bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal hover:shadow-[0_14px_34px_-14px_rgba(11,31,51,0.3)] sm:p-6 md:flex-row md:items-center md:justify-between">
+              <Link href={`/careers/${j.slug}`} className="group flex flex-col gap-4 panel p-5 transition hover:bg-white/70 sm:p-6 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-teal">{j.department}</span>

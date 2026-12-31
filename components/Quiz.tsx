@@ -41,7 +41,7 @@ export default function Quiz() {
     const missed = qs.filter((q, k) => answers[k] !== q.answer);
     return (
       <div>
-        <div className="rounded-3xl border border-mist bg-white p-8 text-center">
+        <div className="panel p-8 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">Your score</p>
           <p className="mt-2 font-display text-6xl font-extrabold">{score}<span className="text-ink/40"> / {qs.length}</span></p>
           <p className="mt-3 text-ink/70">{score === qs.length ? "Perfect. Try another topic or the mock interview." : score >= qs.length * 0.7 ? "Solid. Review the ones you missed below." : "A good starting point. Read the linked guides, then try again."}</p>
@@ -53,7 +53,7 @@ export default function Quiz() {
             <h3 className="text-xl font-bold">Review what you missed</h3>
             <ul className="mt-4 space-y-4">
               {missed.map((q) => (
-                <li key={q.id} className="rounded-2xl border border-mist bg-white p-5">
+                <li key={q.id} className="panel p-5">
                   <p className="font-semibold"><Rich text={q.q} /></p>
                   <p className="mt-2 text-sm text-teal">Correct answer: <Rich text={q.options[q.answer]} /></p>
                   <p className="mt-1 text-ink/75"><Rich text={q.why} /></p>

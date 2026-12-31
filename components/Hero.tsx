@@ -1,106 +1,40 @@
-"use client";
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
+import LighthouseStage from "@/components/lighthouse/LighthouseStage";
 
-const stars = Array.from({ length: 34 }, (_, i) => ({
-  left: (i * 37 + 11) % 100,
-  top: (i * 53 + 7) % 58,
-  size: 1 + (i % 3),
-  delay: (i % 7) * 0.45,
-}));
-
-const code = [
-  { n: 21, html: '<span class="text-pink-300">function</span> <span class="text-sky-300">answer</span>(q) {' },
-  { n: 30, html: '  <span class="text-pink-300">return</span> <span class="text-emerald-300">"clear and concise"</span>;' },
-  { n: 1, html: "}" },
-  { n: 22, html: '<span class="text-slate-400">// interview ready</span>' },
-];
-
-function Scene() {
+/**
+ * Night coast. The word "Solutions" is part of the 3D scene, so the full heading is written out for screen readers and search engines.
+ * Desktop screens place the text around the scene. Phones and tablets stack it at the bottom, and the scene
+ * fits itself between [data-hero-top] and [data-hero-text].
+ */
+export default function Hero({ stats }: { stats: { value: string; label: string; href: string }[] }) {
   return (
-    <div className="relative h-[430px] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#050d18] via-[#0a2036] to-[#12405a] shadow-2xl md:h-[520px]" aria-hidden>
-      {stars.map((s, i) => (
-        <span key={i} className="star absolute rounded-full bg-white" style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size, height: s.size, animationDelay: `${s.delay}s` }} />
-      ))}
-      <div className="absolute left-8 top-8 h-14 w-14 rounded-full bg-[#fdf6d8] shadow-[0_0_60px_18px_rgba(253,246,216,0.35)]" />
+    <section className="relative -mt-[5.25rem] flex h-[max(100svh,40rem)] flex-col justify-end overflow-clip bg-[#07131f] text-white lg:h-[max(100svh,38rem)]">
+      <LighthouseStage />
+      {/* keeps the text readable whatever the light is doing */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-52 bg-gradient-to-b from-[#030a12]/75 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[25rem] bg-gradient-to-t from-[#040c15] from-[62%] to-transparent lg:h-60 lg:from-[#040c15]/85 lg:from-0%" />
 
-      <svg viewBox="0 0 200 400" className="absolute bottom-10 right-6 h-[78%] overflow-visible" style={{ transformOrigin: "bottom" }}>
-        <defs>
-          <linearGradient id="bm" x1="0" x2="1">
-            <stop offset="0" stopColor="#FFB020" stopOpacity="0.75" />
-            <stop offset="1" stopColor="#FFB020" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <g className="beam-sweep">
-          <polygon points="100,92 -520,20 -520,160" fill="url(#bm)" />
-        </g>
-        <polygon points="70,380 130,380 118,120 82,120" fill="#e9eef2" />
-        <polygon points="76,330 124,330 121,300 79,300" fill="#d94b4b" />
-        <polygon points="82,250 118,250 116,222 84,222" fill="#d94b4b" />
-        <polygon points="86,180 114,180 113,152 87,152" fill="#d94b4b" />
-        <rect x="72" y="112" width="56" height="8" fill="#1d2b3a" />
-        <rect x="84" y="82" width="32" height="30" fill="#FFB020" className="lamp" />
-        <polygon points="80,82 120,82 100,62" fill="#1d2b3a" />
-        <rect x="55" y="378" width="90" height="12" rx="3" fill="#1d2b3a" />
-      </svg>
+      <p data-hero-top aria-hidden className="absolute inset-x-5 top-[5.7rem] z-10 text-[1.6rem] font-medium leading-tight tracking-tight sm:text-center sm:text-3xl lg:inset-x-auto lg:left-[6vw] lg:top-[max(15svh,7rem)] lg:text-[2.2rem]"><span className="hero-up inline-block">We build</span></p>
 
-      <div className="absolute inset-x-0 bottom-0 h-16 overflow-hidden">
-        <div className="wave absolute bottom-0 w-[200%] opacity-60" style={{ animationDuration: "14s" }}>
-          <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="h-16 w-full"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z" fill="#0c3550" /></svg>
-        </div>
-        <div className="wave absolute -bottom-2 w-[200%]" style={{ animationDuration: "9s", animationDirection: "reverse" }}>
-          <svg viewBox="0 0 1200 60" preserveAspectRatio="none" className="h-14 w-full"><path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z" fill="#071a2b" /></svg>
-        </div>
-      </div>
-
-      <div className="float-card absolute bottom-20 left-4 w-[82%] max-w-sm overflow-hidden rounded-xl border border-white/10 bg-[#0b1626]/90 shadow-xl backdrop-blur md:left-6">
-        <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-400" /><span className="h-2.5 w-2.5 rounded-full bg-yellow-400" /><span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-          <span className="ml-2 text-xs text-slate-400">answer.ts</span>
-        </div>
-        <div className="space-y-1 p-4 font-mono text-[13px] text-slate-100">
-          {code.map((l, i) => (
-            <div key={i} className="type" style={{ ["--n" as string]: l.n, animationDelay: `${1.2 + i * 1.3}s`, animationDuration: `${Math.max(0.5, l.n * 0.045)}s` }} dangerouslySetInnerHTML={{ __html: l.html }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function Hero() {
-  const root = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(".hero-in", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power3.out", clearProps: "opacity,transform" });
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section ref={root} className="relative overflow-hidden bg-gradient-to-br from-[#050d18] to-ink text-sea">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
-        <div>
-          <h1 className="hero-in text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
-            Interview answers that <span className="text-beam">light the way.</span>
+      <div data-hero-text className="z-10 flex flex-col gap-4 px-5 pb-6 sm:items-center sm:gap-5 sm:text-center lg:pb-10 lg:text-left">
+        <div className="lg:absolute lg:right-[6vw] lg:top-[max(13svh,6.25rem)] lg:w-[20rem]">
+          <h1 className="hero-up text-2xl font-medium leading-tight tracking-tight sm:text-[2rem] lg:text-[1.45rem]" style={{ ["--i" as string]: 1 }}>
+            <span className="sr-only">We build solutions </span>and get developers <span className="whitespace-nowrap">interview-ready.</span>
           </h1>
-          <p className="hero-in mt-6 max-w-lg text-lg text-sea/80">
-            Real questions, clear explanations and the latest changes in React, Next.js, TypeScript, modern CSS and AI tools for developers.
+          <p className="hero-up mt-2 max-w-[30rem] text-[0.9rem] leading-relaxed text-white/85 sm:text-base lg:mt-3 lg:text-sm lg:leading-relaxed" style={{ ["--i" as string]: 2 }}>
+            A software house for websites, web apps and ready-made products. Free interview prep for full stack, frontend, backend and Flutter developers.
           </p>
-          <div className="hero-in mt-9 flex flex-wrap gap-4">
-            <Link href="/blog" className="inline-flex items-center gap-2 rounded-full bg-beam px-6 py-3 font-semibold text-ink transition hover:bg-white">
-              Read the blog <ArrowRight size={18} />
-            </Link>
-            <Link href="/interview-prep" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10">
-              <BookOpen size={18} /> Start preparing
-            </Link>
-          </div>
         </div>
-        <div className="hero-in"><Scene /></div>
+        <div className="flex w-full flex-col gap-4 sm:items-center sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:px-[calc(6vw-1.25rem)]">
+          <div className="hero-up flex gap-3 max-sm:w-full" style={{ ["--i" as string]: 3 }}>
+            <Link href="/services" className="btn-beam max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-sm">Our services <ArrowRight size={18} /></Link>
+            <Link href="/interview-prep" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 font-semibold text-white bg-[#07131f]/40 transition-colors hover:bg-white hover:text-ink max-sm:flex-1 max-sm:whitespace-nowrap max-sm:px-3 max-sm:text-sm"><GraduationCap size={18} /> Interview prep</Link>
+          </div>
+          <dl className="hero-up flex justify-between gap-4 sm:gap-10" style={{ ["--i" as string]: 4 }}>
+            {stats.map((s) => <div key={s.label} className="group relative flex flex-col-reverse"><dt className="text-xs text-white/80 sm:text-sm"><Link href={s.href} className="transition-colors after:absolute after:inset-0 group-hover:text-beam">{s.label}</Link></dt><dd className="text-[1.7rem] font-medium leading-tight tracking-tight sm:text-3xl lg:text-[2.6rem]">{s.value}</dd></div>)}
+          </dl>
+        </div>
       </div>
     </section>
   );

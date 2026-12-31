@@ -77,7 +77,7 @@ export default function Flashcards() {
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-mist/60"><div className="h-full rounded-full bg-teal transition-all" style={{ width: `${total ? (knownCount / total) * 100 : 0}%` }} /></div>
 
       {!card ? (
-        <div className="mt-8 rounded-3xl border border-mist bg-white p-10 text-center">
+        <div className="mt-8 panel p-10 text-center">
           <p className="text-xl font-bold">Nothing left to review here.</p>
           <p className="mt-2 text-ink/70">You have marked every card in this set as known. Reset your progress or pick another topic.</p>
         </div>

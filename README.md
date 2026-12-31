@@ -1,6 +1,6 @@
 # CodeBeacon
 
-Next.js 14 (App Router) + TypeScript + Tailwind + GSAP + Lucide. Pages: home, blog (10 posts), interview prep, FAQ, about, contact, privacy policy. Posts live in `content/posts/*.md`. Change the email in `app/contact/page.tsx`.
+Next.js 14 (App Router) + TypeScript + Tailwind + GSAP + Lucide. Pages: home, blog, blog topics, interview prep, practice, mock interview, playground, products, FAQ, about, contact, privacy policy. Products and prices live in `lib/products.ts`, topic page text in `lib/topics.ts`. Posts live in `content/posts/*.md`. Change the email in `app/contact/page.tsx`.
 
 ```
 npm install

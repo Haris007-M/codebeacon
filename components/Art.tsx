@@ -91,6 +91,21 @@ const art: Record<string, ReactNode> = {
 export const artKey = (category: string) =>
   ({ React: "react", "Next.js": "nextjs", TypeScript: "typescript", "Tailwind CSS": "tailwind", GSAP: "gsap", "Framer Motion": "framer", Git: "git", JavaScript: "javascript" } as Record<string, string>)[category] ?? "frontend";
 
+// Articles with their own cover image. Everything else uses the cover of its category.
+const covers: Record<string, string> = {
+  "ai-prompting-for-web-developers": "ai-prompting",
+  "how-to-review-ai-generated-code": "ai-review",
+  "model-context-protocol-mcp-explained-for-frontend-developers": "mcp",
+  "modern-css-features-interview-questions": "css",
+  "frontend-authentication-jwt-sessions-oauth-interview-questions": "security",
+  "core-web-vitals-explained-lcp-inp-cls": "performance",
+  "javascript-promises-async-await-interview-questions": "promises",
+  "javascript-coding-interview-problems-with-solutions": "coding",
+  "react-server-components-vs-client-components": "rsc",
+  "whats-new-in-react-19-interview-questions": "react19",
+};
+export const coverKey = (p: { slug: string; category: string }) => covers[p.slug] ?? artKey(p.category);
+
 export default function Art({ name, className = "" }: { name: string; className?: string }) {
   return <svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMid slice" className={className} aria-hidden>{art[name] ?? art.frontend}</svg>;
 }

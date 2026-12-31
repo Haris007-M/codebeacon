@@ -5,8 +5,8 @@ import PageHeader from "@/components/PageHeader";
 import MockInterview from "@/components/MockInterview";
 
 export const metadata: Metadata = pageMeta({
-  title: "Mock Frontend Interview Timer",
-  description: "Practise a timed mock frontend interview. Choose topics, get random technical and behavioral questions with a countdown per question, compare your spoken answer with a model answer and see what to study next.",
+  title: "Mock Developer Interview Timer",
+  description: "Practise a timed mock interview for full stack, frontend, backend or Flutter roles, with random questions, a countdown and model answers to compare with.",
   path: "/mock-interview",
   image: "/images/banners/prep.webp",
 });
@@ -21,7 +21,7 @@ export default function MockInterviewPage() {
         <section className="mt-16 border-t border-mist pt-10">
           <h2 className="font-display text-2xl font-bold">How the mock interview works</h2>
           <div className="mt-4 space-y-4 font-body text-lg leading-8 text-ink/85">
-            <p>You choose the topics, the number of questions and how long you get per question. For each question a timer starts. Answer out loud, as if the interviewer were listening, and when you finish (or the time runs out) reveal the model answer.</p>
+            <p>You choose a role or your own topics, the number of questions and how long you get per question. For each question a timer starts. Answer out loud, as if the interviewer were listening, and when you finish (or the time runs out) reveal the model answer.</p>
             <p>Then rate yourself honestly: nailed it, partly, or missed. At the end you get a summary and a list of the questions to study next, each with a link to the matching guide.</p>
             <h3 className="pt-2 font-display text-xl font-semibold text-ink">What interviewers actually look for</h3>
             <ul className="list-disc space-y-2 pl-6">
@@ -31,7 +31,7 @@ export default function MockInterviewPage() {
               <li><strong>Trade-offs.</strong> For almost any &ldquo;which is better&rdquo; question the strong answer is &ldquo;it depends on&hellip;&rdquo; followed by the actual conditions.</li>
               <li><strong>Calm under a follow-up.</strong> The follow-up question is the real test, which is why the model answers here are short and the guides go deeper.</li>
             </ul>
-            <p>New to this? Start with the <Link href="/practice" className="text-teal underline">flashcards</Link>, then come back. Want a study plan? Read the <Link href="/blog/frontend-developer-interview-roadmap" className="text-teal underline">frontend interview roadmap</Link>.</p>
+            <p>New to this? Start with the <Link href="/practice" className="text-teal underline">flashcards</Link>, then come back. Going for a frontend role? Read the <Link href="/blog/frontend-developer-interview-roadmap" className="text-teal underline">frontend interview roadmap</Link>.</p>
           </div>
         </section>
       </div>

@@ -19,6 +19,9 @@ const dir = path.join(process.cwd(), "content", "posts");
 
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// marked escapes these in headings; the table of contents is rendered as plain text, so undo it.
+const decode = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
 export function getAllPosts(): PostMeta[] {
   return fs
     .readdirSync(dir)
@@ -36,7 +39,7 @@ export function getPost(slug: string) {
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   const toc: { id: string; text: string }[] = [];
   const html = (marked.parse(content) as string).replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
-    const text = inner.replace(/<[^>]+>/g, "");
+    const text = decode(inner.replace(/<[^>]+>/g, ""));
     const id = slugify(text);
     toc.push({ id, text: text.replace(/^\d+\.\s*/, "") });
     return `<h2 id="${id}">${inner}</h2>`;

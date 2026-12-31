@@ -18,26 +18,6 @@ body { @apply bg-sea text-ink font-display antialiased; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Hero scene animations (pure CSS, no JS needed) */
-@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-@keyframes sweep { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
-@keyframes drift { to { transform: translateX(-50%); } }
-@keyframes typing { from { width: 0; } to { width: calc(var(--n) * 1ch); } }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes glow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.6); } }
-
-.star { animation: twinkle 3.2s ease-in-out infinite; }
-.beam-sweep { transform-origin: 100px 92px; animation: sweep 5s linear infinite alternate; }
-.lamp { animation: glow 2.5s ease-in-out infinite; }
-.wave { animation: drift 12s linear infinite; }
-.float-card { animation: bob 6s ease-in-out infinite; }
-.type { width: 0; overflow: hidden; white-space: pre; animation: typing 1s steps(24, end) forwards; }
-
-@media (prefers-reduced-motion: reduce) {
-  .star, .beam-sweep, .lamp, .wave, .float-card { animation: none; }
-  .type { animation: none; width: calc(var(--n) * 1ch); }
-}
-
 /* Thin, branded scrollbar */
 html { scrollbar-width: thin; scrollbar-color: #0F766E transparent; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -56,3 +36,61 @@ a, button, summary { touch-action: manipulation; }
 .prose-post th, .prose-post td { @apply border border-mist px-3 py-2 align-top; }
 .prose-post th { @apply bg-ink/5 font-display font-semibold; }
 .prose-post blockquote { @apply my-6 border-l-4 border-beam pl-4 text-ink/80; }
+
+/* ---------- Design system: soft panels, big quiet headings ---------- */
+@layer components {
+  .panel { @apply rounded-[2rem] bg-white shadow-[0_24px_60px_-38px_rgba(11,31,51,0.35)]; }
+  .display { @apply font-medium tracking-[-0.025em]; font-size: clamp(1.95rem, 3.3vw, 3.25rem); line-height: 1.12; text-wrap: balance; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-sea transition-colors hover:bg-teal; }
+  /* Frosted glass for the floating navigation. */
+  .glass, .glass-dark { border: 1px solid; -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+  .glass { background-color: rgb(255 255 255 / 0.62); border-color: rgb(255 255 255 / 0.75); box-shadow: inset 0 1px rgb(255 255 255 / 0.9), inset 0 -1px rgb(255 255 255 / 0.3), 0 10px 40px -12px rgb(11 31 51 / 0.28); }
+  .glass-dark { background-color: rgb(14 32 50 / 0.42); border-color: rgb(255 255 255 / 0.18); box-shadow: inset 0 1px rgb(255 255 255 / 0.28), inset 0 -1px rgb(255 255 255 / 0.06), 0 10px 40px -12px rgb(0 0 0 / 0.5); }
+  @media (prefers-reduced-transparency: reduce) { .glass { background-color: #fff; } .glass-dark { background-color: #0b1f33; } }
+  .btn-beam { @apply inline-flex items-center justify-center gap-2 rounded-full bg-beam px-6 py-3 font-semibold text-ink transition-colors hover:bg-white; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 px-6 py-3 font-semibold transition-colors hover:border-teal hover:text-teal; }
+  .dots > li { @apply flex items-center gap-1.5; }
+  .dots > li::before { content: ""; @apply h-1 w-1 shrink-0 rounded-full bg-teal; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene { transform-origin: 50% 100%; animation: pull-back 1.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hero-fade { animation: fade-in 1.4s ease-out backwards; }
+  .hero-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(0.5s + var(--i, 0) * 0.1s); }
+  .nav-open { animation: nav-open 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+}
+@keyframes pull-back { from { transform: scale(1.16); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes nav-open { from { clip-path: inset(0 38% round 999px); } to { clip-path: inset(0 0% round 999px); } }
+
+/* Scroll-driven cards: the photo opens first, then the card settles and its text appears.
+   Browsers without scroll timelines, and people who prefer less motion, get the finished layout. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-card { view-timeline: --card block; animation: card-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .photo-card .card-photo { overflow: clip; }
+    .photo-card .card-photo::after { content: ""; position: absolute; inset: -1px; z-index: 2; background: #fff; border-radius: 1.5rem 1.5rem 0 0; transform: translateY(102%); animation: photo-open linear backwards; animation-timeline: --card; animation-range: entry 10% entry 95%; }
+    .photo-card .card-photo > img { animation: photo-drift linear backwards; animation-timeline: --card; animation-range: entry 0% cover 55%; }
+    .photo-card .card-text { animation: text-in linear backwards; animation-timeline: --card; animation-range: entry 45% cover 32%; }
+    .reveal > * { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+  }
+  /* Desktop: the middle card leads and its neighbours climb up to meet it.
+     Cards never cover anything: the lead card moves less than the row gap, and the others only start
+     lower down and are in place (entry 80%) before their bottom edge scrolls into view. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .drop-grid > .photo-card { animation-name: card-climb; }
+    .drop-grid > .photo-card:nth-child(3n + 2) { animation-name: card-lead; }
+  }
+}
+@keyframes card-rise { from { opacity: 0; transform: translateY(90px) scale(0.93); } }
+@keyframes card-climb { from { opacity: 0.2; transform: translateY(9rem) scale(0.95); } }
+@keyframes card-lead { from { transform: translateY(-1rem); } }
+@keyframes photo-open { from { transform: translateY(45%); } }
+@keyframes photo-drift { from { transform: scale(1.22); } }
+@keyframes text-in { from { opacity: 0; } 35% { opacity: 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(48px); } }
+
+/* Footer: the name fills its panel and is cut off by the bottom edge. */
+.footer-end { container-type: inline-size; }
+.footer-word { font-size: 18cqw; line-height: 0.8; letter-spacing: -0.055em; margin-bottom: -0.13em; }

@@ -9,8 +9,8 @@ import { CARDS, QUIZ, TOPICS } from "@/lib/practice";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Frontend Interview Flashcards and Quiz",
-  description: `Free interactive practice for frontend interviews: ${CARDS.length} flashcards and a ${QUIZ.length}-question quiz covering JavaScript, React, Next.js, TypeScript, CSS, Git, web security and AI tools. Progress stays in your browser.`,
+  title: "Developer Interview Flashcards and Quiz",
+  description: `Free interview practice for full stack, frontend, backend and Flutter roles: ${CARDS.length} flashcards and a ${QUIZ.length}-question quiz on JavaScript, React, APIs, databases, Dart and more.`,
   path: "/practice",
   image: "/images/banners/prep.webp",
 });
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 export default function Practice() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "LearningResource", name: "Frontend interview flashcards and quiz", url: `${SITE_URL}/practice`, learningResourceType: "Flashcards and quiz", educationalLevel: "Beginner to advanced", teaches: [...TOPICS], inLanguage: "en", isAccessibleForFree: true }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "LearningResource", name: "Developer interview flashcards and quiz", url: `${SITE_URL}/practice`, learningResourceType: "Flashcards and quiz", educationalLevel: "Beginner to advanced", teaches: [...TOPICS], inLanguage: "en", isAccessibleForFree: true }} />
       <PageHeader art="prep" title="Practice: flashcards and quiz" intro="Test yourself instead of just reading. Flip a card, say the answer out loud, then check it." />
       <div className="mx-auto max-w-3xl px-5 py-12">
         <PracticeTabs />
@@ -41,7 +41,7 @@ export default function Practice() {
               <h3 className="font-display text-xl font-semibold">{t}</h3>
               <div className="mt-3 space-y-2">
                 {CARDS.filter((c) => c.topic === t).map((c) => (
-                  <details key={c.id} className="rounded-2xl border border-mist bg-white p-4">
+                  <details key={c.id} className="panel p-4">
                     <summary className="cursor-pointer font-semibold"><Rich text={c.q} /></summary>
                     <p className="mt-3 font-body text-ink/85"><Rich text={c.a} /></p>
                     {c.post && <p className="mt-2 text-sm"><Link href={`/blog/${c.post}`} className="font-medium text-teal underline">Read the full explanation</Link></p>}

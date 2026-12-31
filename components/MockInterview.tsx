@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Timer, SkipForward, Eye, RotateCcw, Mic } from "lucide-react";
 import Rich from "@/components/Rich";
-import { BEHAVIORAL, CARDS, TOPICS } from "@/lib/practice";
+import { BEHAVIORAL, CARDS, ROLES, TOPICS } from "@/lib/practice";
 
 type Item = { id: string; topic: string; q: string; a: string; post?: string; behavioral?: boolean };
 type Rating = "nailed" | "partly" | "missed" | "skipped";
@@ -13,6 +13,16 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "
 
 export default function MockInterview() {
   const [topics, setTopics] = useState<string[]>(["JavaScript", "React"]);
+  // Role links point to /mock-interview#role=backend and so on.
+  useEffect(() => {
+    const read = () => {
+      const role = ROLES.find((r) => r.slug === new URLSearchParams(window.location.hash.slice(1)).get("role"));
+      if (role) setTopics(role.topics);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
   const [count, setCount] = useState(6);
   const [secs, setSecs] = useState(90);
   const [behavioral, setBehavioral] = useState(true);
@@ -58,7 +68,9 @@ export default function MockInterview() {
     return (
       <div className="space-y-8">
         <div>
-          <h2 className="text-lg font-bold">1. Topics</h2>
+          <h2 className="text-lg font-bold">1. Role</h2>
+          <div className="mt-3 flex flex-wrap gap-2">{ROLES.map((r) => { const on = r.topics.length === topics.length && r.topics.every((t) => topics.includes(t)); return <button key={r.slug} onClick={() => setTopics(r.topics)} aria-pressed={on} className={seg(on)}>{r.name}</button>; })}</div>
+          <h3 className="mt-6 font-semibold">Topics in this interview</h3>
           <div className="mt-3 flex flex-wrap gap-2">{TOPICS.map((t) => <button key={t} onClick={() => toggle(t)} aria-pressed={topics.includes(t)} className={chip(topics.includes(t))}>{t}</button>)}</div>
         </div>
         <div>
@@ -82,7 +94,7 @@ export default function MockInterview() {
     const avg = spent.current.length ? Math.round(spent.current.reduce((a, b) => a + b, 0) / items.length) : 0;
     return (
       <div>
-        <div className="rounded-3xl border border-mist bg-white p-8">
+        <div className="panel p-8">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">Interview complete</p>
           <div className="mt-4 grid gap-4 text-center sm:grid-cols-4">
             {([["Nailed it", "nailed"], ["Partly", "partly"], ["Missed", "missed"], ["Skipped", "skipped"]] as const).map(([l, k]) => (
@@ -97,7 +109,7 @@ export default function MockInterview() {
             <h2 className="text-xl font-bold">Study these next</h2>
             <ul className="mt-4 space-y-3">
               {review.map((q) => (
-                <li key={q.id} className="rounded-2xl border border-mist bg-white p-5">
+                <li key={q.id} className="panel p-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">{q.topic}</p>
                   <p className="mt-1 font-semibold"><Rich text={q.q} /></p>
                   {q.post && <p className="mt-2 text-sm"><Link href={`/blog/${q.post}`} className="font-medium text-teal underline">Read the guide</Link></p>}
@@ -116,7 +128,7 @@ export default function MockInterview() {
   return (
     <div>
       <div className="flex items-center justify-between text-sm text-ink/60"><span>{q.topic}</span><span>Question {i + 1} of {items.length}</span></div>
-      <div className="mt-3 rounded-3xl border border-mist bg-white p-7 md:p-10">
+      <div className="mt-3 panel p-7 md:p-10">
         <div className="flex items-center justify-between gap-4">
           <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink/70"><Mic size={16} className="text-teal" /> Answer out loud</span>
           <span role="timer" aria-live="off" className={`font-mono text-3xl font-bold tabular-nums ${low ? "text-red-600" : "text-ink"}`}>{fmt(Math.max(left, 0))}</span>

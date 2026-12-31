@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -11,18 +10,18 @@ import { SITE_URL, SITE_NAME, SITE_DESC, AUTHOR } from "@/lib/site";
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const body = Source_Serif_4({ subsets: ["latin"], variable: "--font-body" });
 
-const title = `${SITE_NAME}: React, Next.js and Frontend Interview Questions`;
+const title = `${SITE_NAME}: Software House and Developer Interview Prep`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s | ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
-  keywords: ["React interview questions", "Next.js interview questions", "JavaScript interview questions", "TypeScript interview questions", "modern CSS", "AI tools for developers", "React 19", "frontend developer interview", "frontend interview preparation"],
+  keywords: ["software house", "custom web development", "business software", "full stack interview questions", "backend interview questions", "Flutter interview questions", "React interview questions", "Next.js interview questions", "JavaScript interview questions", "TypeScript interview questions", "modern CSS", "AI tools for developers", "React 19", "frontend developer interview", "frontend interview preparation"],
   authors: [{ name: AUTHOR.name, url: AUTHOR.linkedin }],
   creator: AUTHOR.name,
   category: "technology",
-  alternates: { canonical: "/", types: { "application/rss+xml": `${SITE_URL}/feed.xml` } },
+  // No canonical here: every page sets its own, otherwise pages without one would claim to be the home page.
   openGraph: { type: "website", url: SITE_URL, siteName: SITE_NAME, locale: "en_US", title, description: SITE_DESC },
   twitter: { card: "summary_large_image", title, description: SITE_DESC },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
@@ -50,9 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 } },
           ],
         }} />
-        <div className="bg-beam px-4 py-2 text-center text-sm font-medium text-ink">
-          <Link href="/blog/frontend-developer-interview-roadmap" className="hover:underline">New: the frontend interview roadmap is live. Read it now</Link>
-        </div>
         <Navbar />
         <main>{children}</main>
         <Footer />

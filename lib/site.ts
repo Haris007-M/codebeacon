@@ -1,8 +1,12 @@
 export const SITE_URL = "https://codebeacon.site";
 export const SITE_NAME = "CodeBeacon";
-export const SITE_DESC = "Free interview questions, answers and code examples for React, Next.js, JavaScript, TypeScript, modern CSS, web security and AI tools for developers.";
+export const SITE_DESC = "CodeBeacon is a software house: custom websites, web apps and ready-made products, plus free interview prep for full stack, frontend, backend and Flutter developers.";
 // Change this to your real email address.
 export const EMAIL = "support@codebeacon.site";
+// Product orders open a WhatsApp chat with this number. Country code first, digits only.
+export const WHATSAPP = "923479022747";
+export const WHATSAPP_LABEL = "+92 347 9022747";
+export const whatsappLink = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 // Used by the author avatar, author boxes and structured data.
 export const AUTHOR = {
   name: "Haris Khan",

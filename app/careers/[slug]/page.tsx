@@ -45,7 +45,7 @@ export default function JobPage({ params }: { params: { slug: string } }) {
       <header className="relative overflow-hidden bg-ink text-sea">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-teal/30 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-beam/10 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl px-5 py-12 md:py-16">
+        <div className="relative mx-auto max-w-7xl px-5 py-12 md:py-16">
           <Link href="/careers#open-roles" className="inline-flex items-center gap-1.5 text-sm font-medium text-sea/70 hover:text-beam"><ArrowLeft size={16} /> All open positions</Link>
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-beam">{job.department}</span>
@@ -57,11 +57,11 @@ export default function JobPage({ params }: { params: { slug: string } }) {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 lg:grid-cols-3">
         <article className="min-w-0 lg:col-span-2">
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="rounded-2xl border border-mist bg-white p-4">
+              <div key={label} className="panel p-4">
                 <dt className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink/50"><Icon size={14} />{label}</dt>
                 <dd className="mt-1 font-semibold">{value}</dd>
               </div>
@@ -81,7 +81,7 @@ export default function JobPage({ params }: { params: { slug: string } }) {
             <div className="mt-4 flex flex-wrap gap-2">{job.skills.map((s) => <span key={s} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium ring-1 ring-mist">{s}</span>)}</div>
           </section>
 
-          <section className="mt-10 rounded-3xl bg-ink p-6 text-sea md:p-8">
+          <section className="mt-10 rounded-[2rem] bg-ink p-6 text-sea md:p-8">
             <h2 className="text-xl font-bold md:text-2xl">What we offer</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {PERKS.map((p) => <li key={p} className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 shrink-0 text-beam" size={18} />{p}</li>)}
@@ -89,7 +89,7 @@ export default function JobPage({ params }: { params: { slug: string } }) {
             <p className="mt-5 text-sm text-sea/60">Salary is competitive and based on experience. We discuss it with shortlisted candidates.</p>
           </section>
 
-          <section id="apply" className="mt-12 scroll-mt-24 rounded-3xl border border-mist bg-white p-5 sm:p-8">
+          <section id="apply" className="mt-12 scroll-mt-24 panel p-5 sm:p-8">
             <h2 className="text-2xl font-bold">Apply for {job.title}</h2>
             <p className="mt-1 mb-6 text-ink/60">It takes about 3 minutes. Fields marked <span className="text-red-600">*</span> are required.</p>
             <ApplyForm slug={job.slug} title={job.title} />
@@ -97,13 +97,13 @@ export default function JobPage({ params }: { params: { slug: string } }) {
         </article>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-3xl border border-mist bg-white p-6">
+          <div className="panel p-6">
             <h2 className="text-lg font-bold">Ready to apply?</h2>
             <p className="mt-1 text-sm text-ink/60">Send your details and CV. We reply to every applicant.</p>
             <a href="#apply" className="mt-4 flex w-full justify-center rounded-full bg-teal px-5 py-3 font-semibold text-white transition hover:brightness-110">Apply now</a>
           </div>
           {more.length > 0 && (
-            <div className="mt-5 rounded-3xl border border-mist bg-white p-6">
+            <div className="mt-5 panel p-6">
               <h2 className="text-lg font-bold">Similar roles</h2>
               <ul className="mt-3 divide-y divide-mist">
                 {more.map((j) => (

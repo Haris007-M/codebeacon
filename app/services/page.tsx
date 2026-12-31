@@ -5,10 +5,10 @@ import { pageMeta } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
-import { SITE_URL, SITE_NAME, EMAIL } from "@/lib/site";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { SITE_URL, SITE_NAME, EMAIL, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: false }, // hidden for now
   ...pageMeta({
     title: "Web Development Services & Custom Software",
     description: "Custom Trading CRM, HRM, restaurant order management and law firm management systems, plus websites, web applications and portals built with React, Next.js and TypeScript.",
@@ -58,7 +58,7 @@ const faq = [
   ["Can you customise these systems for my business?", "Yes. Each product is a starting point and is tailored to your workflow, branding and integrations."],
   ["Which technologies do you use?", "Mainly React, Next.js, TypeScript, Node.js and Tailwind CSS, with databases such as PostgreSQL or MongoDB depending on the project."],
   ["Do you provide support after launch?", "Yes. Maintenance, updates and new features are available after launch."],
-  ["How do I get a quote?", "Send a short description of what you need through the contact page or by email, and you will get a reply with next steps."],
+  ["How do I get a quote?", "Send a short description of what you need on WhatsApp or by email, and you will get a reply with next steps."],
 ];
 
 export default function Services() {
@@ -82,19 +82,18 @@ export default function Services() {
 
       <PageHeader art="about" title="Software & web development services" intro="Ready-to-customise business systems and custom websites, web apps and portals, built with React, Next.js and TypeScript." />
 
-      <section className="mx-auto max-w-6xl px-6 pt-16" aria-labelledby="products">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal">Products</p>
-        <h2 id="products" className="mt-2 text-3xl font-extrabold md:text-4xl">Business systems I build</h2>
+      <section className="mx-auto max-w-7xl px-6 pt-16" aria-labelledby="products">
+        <h2 id="products" className="mt-2 display">Business systems we build</h2>
         <Reveal className="mt-8 grid gap-6 md:grid-cols-2">
           {products.map(({ icon: Icon, name, slug, text, features }) => (
-            <article key={slug} id={slug} className="flex flex-col rounded-3xl border border-mist bg-white p-7">
+            <article key={slug} id={slug} className="flex flex-col panel p-7">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-beam"><Icon size={24} /></span>
               <h3 className="mt-5 text-2xl font-bold">{name}</h3>
               <p className="mt-2 text-ink/70">{text}</p>
               <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
                 {features.map((f) => <li key={f} className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-teal" />{f}</li>)}
               </ul>
-              <Link href={`/contact?subject=${encodeURIComponent(name)}`} className="mt-6 inline-flex items-center gap-2 self-start font-semibold text-teal hover:underline">
+              <Link href={`/contact#about=${encodeURIComponent(name)}`} className="mt-6 inline-flex items-center gap-2 self-start font-semibold text-teal hover:underline">
                 Request a demo <ArrowRight size={16} />
               </Link>
             </article>
@@ -102,12 +101,11 @@ export default function Services() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="services">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal">Services</p>
-        <h2 id="services" className="mt-2 text-3xl font-extrabold md:text-4xl">Custom development</h2>
+      <section className="mx-auto max-w-7xl px-6 pt-20" aria-labelledby="services">
+        <h2 id="services" className="mt-2 display">Custom development</h2>
         <Reveal className="mt-8 grid gap-6 md:grid-cols-3">
           {services.map(({ icon: Icon, name, text }) => (
-            <div key={name} className="rounded-3xl border border-mist bg-white p-7">
+            <div key={name} className="panel p-7">
               <Icon size={28} className="text-teal" />
               <h3 className="mt-4 text-xl font-bold">{name}</h3>
               <p className="mt-2 text-ink/70">{text}</p>
@@ -117,11 +115,11 @@ export default function Services() {
         <p className="mt-6 text-ink/70">Also available: API integrations, payment gateways, admin dashboards, performance and SEO fixes, and maintenance for existing React or Next.js projects.</p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="process">
-        <h2 id="process" className="text-3xl font-extrabold md:text-4xl">How we work</h2>
+      <section className="mx-auto max-w-7xl px-6 pt-20" aria-labelledby="process">
+        <h2 id="process" className="display">How we work</h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-4">
           {process.map(([t, d], i) => (
-            <li key={t} className="rounded-3xl bg-ink p-6 text-sea">
+            <li key={t} className="rounded-[2rem] bg-ink p-6 text-sea">
               <span className="text-3xl font-extrabold text-beam">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-lg font-bold">{t}</h3>
               <p className="mt-1 text-sm text-sea/75">{d}</p>
@@ -131,8 +129,8 @@ export default function Services() {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 pt-20" aria-labelledby="services-faq">
-        <h2 id="services-faq" className="text-3xl font-extrabold md:text-4xl">Questions</h2>
-        <div className="mt-6 divide-y divide-mist rounded-3xl border border-mist bg-white">
+        <h2 id="services-faq" className="display">Questions</h2>
+        <div className="mt-6 divide-y divide-mist panel">
           {faq.map(([q, a]) => (
             <details key={q} className="group p-6">
               <summary className="cursor-pointer list-none font-bold marker:hidden">{q}</summary>
@@ -142,13 +140,12 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pt-20">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-ink via-[#0d3a4f] to-teal p-8 text-sea md:p-12">
-          <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-52 w-52 rounded-full bg-beam/25 blur-3xl" />
-          <h2 className="relative text-3xl font-extrabold md:text-4xl">Have a project in mind?</h2>
-          <p className="relative mt-3 max-w-xl text-sea/80">Tell me what you need and get a free consultation and quote.</p>
+      <section className="mx-auto max-w-7xl px-6 pt-20">
+        <div className="relative overflow-hidden rounded-[2rem] bg-ink p-8 text-sea md:p-12">
+          <h2 className="relative display">Have a project in mind?</h2>
+          <p className="relative mt-3 max-w-xl text-sea/80">Tell us what you need and get a free consultation and quote.</p>
           <div className="relative mt-6 flex flex-wrap gap-3">
-            <Link href="/contact?subject=Project%20enquiry" className="inline-flex items-center gap-2 rounded-full bg-beam px-6 py-3 font-semibold text-ink transition hover:bg-white">Start a project <ArrowRight size={18} /></Link>
+            <WhatsAppButton href={whatsappLink("Hello CodeBeacon, I would like to start a project: ")} className="!bg-beam !text-ink hover:!bg-white">Start a project on WhatsApp</WhatsAppButton>
             <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold hover:bg-white/10"><Mail size={18} /> {EMAIL}</a>
           </div>
         </div>
