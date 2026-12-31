@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { ADSENSE_CLIENT as CLIENT } from "@/lib/site";
 
 declare global { interface Window { adsbygoogle: unknown[] } }
-
-const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 // Manual AdSense unit. Pass the ad unit's slot id (from AdSense > Ads > By ad unit).
 export default function AdSlot({ slot, format = "auto", label = "Advertisement" }: { slot?: string; format?: "auto" | "fluid" | "rectangle"; label?: string }) {

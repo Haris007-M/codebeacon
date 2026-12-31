@@ -23,8 +23,8 @@ function Column({ title, links }: { title: string; links: string[][] }) {
 
 function Reach({ label, value, href, external }: { label: string; value: string; href: string; external?: boolean }) {
   return (
-    <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-white/[0.07] px-6 py-5 transition-colors hover:bg-beam hover:text-ink">
-      <span className="min-w-0"><span className="block text-sm text-sea/70 transition-colors group-hover:text-ink/80">{label}</span><span className="mt-0.5 block truncate text-lg font-medium tracking-tight sm:text-xl">{value}</span></span>
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} className="group flex items-center justify-between gap-4 rounded-[1.5rem] bg-white/[0.07] px-6 py-5 max-[359px]:px-4 transition-colors hover:bg-beam hover:text-ink">
+      <span className="min-w-0"><span className="block text-sm text-sea/70 transition-colors group-hover:text-ink/80">{label}</span><span className="mt-0.5 block text-lg [overflow-wrap:anywhere] font-medium tracking-tight sm:text-xl">{value}</span></span>
       <ArrowUpRight size={22} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </a>
   );
@@ -34,7 +34,7 @@ export default function Footer() {
   const topics = getCategories().map((c) => [c.name, topicHref(c.slug)]);
   return (
     <footer className="mt-28 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:px-5 md:pb-5">
-      <div className="grid gap-3 lg:grid-cols-[1.05fr_1.6fr]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.05fr_1.6fr]">
         {/* who we are and how to reach us */}
         <div className="flex flex-col justify-between gap-14 rounded-[2.5rem] bg-ink p-7 text-sea md:p-10">
           <div>
@@ -42,7 +42,7 @@ export default function Footer() {
             <p className="mt-8 max-w-sm text-balance text-3xl font-medium leading-[1.12] tracking-tight md:text-[2.4rem]">We build software and get developers interview-ready.</p>
             <p className="mt-4 max-w-sm text-sea/75">Custom websites, web apps and ready-made products, plus free interview prep for full stack, frontend, backend and Flutter developers.</p>
           </div>
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 gap-3">
             <Reach label="Email" value={EMAIL} href={`mailto:${EMAIL}`} />
             <Reach label="WhatsApp for orders and projects" value={WHATSAPP_LABEL} href={whatsappLink("Hello CodeBeacon, I have a question about your products or services: ")} external />
           </div>

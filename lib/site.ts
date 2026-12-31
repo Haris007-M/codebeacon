@@ -1,5 +1,7 @@
 export const SITE_URL = "https://codebeacon.site";
 export const SITE_NAME = "CodeBeacon";
+// Google AdSense publisher ID. It is public, and must match the one in public/ads.txt.
+export const ADSENSE_CLIENT = "ca-pub-2844196832218613";
 export const SITE_DESC = "CodeBeacon is a software house: custom websites, web apps and ready-made products, plus free interview prep for full stack, frontend, backend and Flutter developers.";
 // Change this to your real email address.
 export const EMAIL = "support@codebeacon.site";

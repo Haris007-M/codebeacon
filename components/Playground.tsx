@@ -80,7 +80,7 @@ export default function Playground() {
   const lvl = { Easy: "bg-teal/10 text-teal", Medium: "bg-beam/25 text-ink", Hard: "bg-red-100 text-red-700" } as const;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
       <nav aria-label="Challenges" className="lg:sticky lg:top-24 lg:self-start">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">Challenges</p>
         <ul className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">

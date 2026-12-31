@@ -1,5 +1,4 @@
 import type { Config } from "tailwindcss";
-import plugin from "tailwindcss/plugin";
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
@@ -17,7 +16,6 @@ const config: Config = {
       },
     },
   },
-  // `wide:` large screens that are wider than tall. The hero stacks its text everywhere else (keep in step with LighthouseStage).
-  plugins: [plugin(({ addVariant }) => addVariant("wide", "@media (min-width: 1024px) and (min-aspect-ratio: 1/1)"))],
+  plugins: [],
 };
 export default config;

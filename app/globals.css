@@ -54,13 +54,26 @@ a, button, summary { touch-action: manipulation; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-scene { transform-origin: 50% 100%; animation: pull-back 1.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  .hero-fade { animation: fade-in 1.4s ease-out backwards; }
+  .hero-scene { transform-origin: 50% 30%; animation: pull-back 4.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .hero-night { animation: night-lifts 2.6s 0.3s ease-in-out backwards; }
+  .hero-glow { animation: glow-up 1.6s 0.5s ease-out backwards; }
+  .hero-lit { animation: light-spreads 2s 0.7s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
   .hero-up { animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(0.5s + var(--i, 0) * 0.1s); }
   .nav-open { animation: nav-open 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 }
-@keyframes pull-back { from { transform: scale(1.16); } }
-@keyframes fade-in { from { opacity: 0; } }
+/* The photo starts lower on phones and tablets, so the lantern shines just below the big word. */
+.hero-frame { top: 3rem; }
+@media (max-width: 1023px) { .hero-frame { top: max(4svh, calc(7.8rem + min(24vw, 11rem) - 20.5svh)); } }
+@media (max-width: 1023px) and (min-aspect-ratio: 1/1) { .hero-frame { top: calc(4.8rem + min(22.8vw, 10rem, 18svh)); } }
+/* sizes are in the units of the photo's frame; narrower windows see less of its sides */
+.hero-word { font: 600 268px / 1 var(--font-display), sans-serif; letter-spacing: -0.045em; }
+@media (max-aspect-ratio: 17/10) { .hero-word { font-size: 236px; } }
+@media (max-aspect-ratio: 3/2) { .hero-word { font-size: 196px; } }
+@media (max-aspect-ratio: 1/1) { .hero-word { font-size: 104px; } }
+@keyframes pull-back { from { transform: scale(1.08); } }
+@keyframes night-lifts { from { opacity: 0.72; } }
+@keyframes glow-up { from { opacity: 0.4; } }
+@keyframes light-spreads { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
 @keyframes nav-open { from { clip-path: inset(0 38% round 999px); } to { clip-path: inset(0 0% round 999px); } }
 
